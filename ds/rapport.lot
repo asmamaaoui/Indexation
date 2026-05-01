@@ -1,0 +1,21 @@
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces L'architecture générale d'un SRIM }}{12}{}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Types de Métadonnée}}{14}{}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Description des Descripteurs de forme}}{16}{}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Les familles de Descripteur de texture}}{16}{}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Évolution de la description des images Google}}{17}{}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Opérations fondamentales du R-Tree}}{19}{}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Tableau comparatif entre R-Tree et K-D-B-Tree }}{20}{}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Matrice de confusion selon évaluateurs Google}}{27}{}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Descripteurs visuels extraits de l'image-requête - Cas 2 : Google Lens}}{32}{}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Résultats de la recherche $k$-NN via LSH - Cas 2}}{33}{}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Matrice de confusion - Cas 3 : requête « arc de triomphe paris »}}{33}{}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Synthèse comparative des performances - trois cas d'étude}}{35}{}%
+\addvspace {10\p@ }

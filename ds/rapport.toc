@@ -1,0 +1,85 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Résumé}{2}{}%
+\contentsline {chapter}{Abstract}{3}{}%
+\contentsline {chapter}{Liste des Acronymes}{5}{}%
+\contentsline {chapter}{Liste des figures}{8}{}%
+\contentsline {chapter}{Liste des tableaux}{9}{}%
+\contentsline {chapter}{\numberline {1}Introduction}{10}{}%
+\contentsline {section}{\numberline {1.1}Contexte et motivations}{10}{}%
+\contentsline {section}{\numberline {1.2}Problématique}{10}{}%
+\contentsline {section}{\numberline {1.3}Objectifs du rapport}{11}{}%
+\contentsline {chapter}{\numberline {2}Cadre Théorique et Définitions}{12}{}%
+\contentsline {section}{\numberline {2.1}La Recherche d'Information (RI)}{12}{}%
+\contentsline {section}{\numberline {2.2}Le Système de Recherche d'Images Multimédias (SRIM)}{12}{}%
+\contentsline {section}{\numberline {2.3}Indexation Logique vs. Indexation Physique}{13}{}%
+\contentsline {section}{\numberline {2.4}La Pertinence}{13}{}%
+\contentsline {section}{\numberline {2.5}Le CBIR (Content-Based Image Retrieval)}{13}{}%
+\contentsline {chapter}{\numberline {3}Indexation Logique chez Google Images}{14}{}%
+\contentsline {section}{\numberline {3.1}Indexation basée sur les métadonnées}{14}{}%
+\contentsline {paragraph}{Principe :}{14}{}%
+\contentsline {paragraph}{Limites et solution : l'ontologie \\}{14}{}%
+\contentsline {section}{\numberline {3.2}Indexation basée sur le contenu visuel (CBIR)}{15}{}%
+\contentsline {subsection}{\numberline {3.2.1}Descripteurs de couleur}{15}{}%
+\contentsline {subsection}{\numberline {3.2.2}Descripteurs de forme}{16}{}%
+\contentsline {subsection}{\numberline {3.2.3}Descripteurs de texture}{16}{}%
+\contentsline {section}{\numberline {3.3}Indexation par deep learning : Google Lens (2011–2025)}{16}{}%
+\contentsline {chapter}{\numberline {4}Indexation Physique chez Google Images}{18}{}%
+\contentsline {section}{\numberline {4.1}Partitionnement des données : le R-Tree}{18}{}%
+\contentsline {subsection}{\numberline {4.1.1}Définition et structure}{18}{}%
+\contentsline {subsection}{\numberline {4.1.2}Opérations fondamentales}{18}{}%
+\contentsline {subsection}{\numberline {4.1.3}Stratégies de partitionnement chez Google}{19}{}%
+\contentsline {paragraph}{Partitionnement horizontal :}{19}{}%
+\contentsline {paragraph}{Partitionnement vertical :}{19}{}%
+\contentsline {paragraph}{Partitionnement par contenu visuel :}{19}{}%
+\contentsline {paragraph}{Partitionnement géographique :}{19}{}%
+\contentsline {paragraph}{Partitionnement temporel :}{19}{}%
+\contentsline {section}{\numberline {4.2}Partitionnement de l'espace : le K-D-B-Tree}{20}{}%
+\contentsline {subsection}{\numberline {4.2.1}Principe et structure}{20}{}%
+\contentsline {subsection}{\numberline {4.2.2}Comparaison R-Tree et K-D-B-Tree}{20}{}%
+\contentsline {section}{\numberline {4.3}Hachage : Locality-Sensitive Hashing (LSH)}{21}{}%
+\contentsline {subsection}{\numberline {4.3.1}Définition formelle}{21}{}%
+\contentsline {subsection}{\numberline {4.3.2}Les trois familles de hachage}{21}{}%
+\contentsline {paragraph}{LSH classique :}{22}{}%
+\contentsline {paragraph}{Hachage spectral :}{22}{}%
+\contentsline {paragraph}{Deep Hashing (hachage appris) :}{22}{}%
+\contentsline {chapter}{\numberline {5}Recherche en Ligne chez Google Images}{23}{}%
+\contentsline {section}{\numberline {5.1}Pipeline de recherche en ligne}{23}{}%
+\contentsline {paragraph}{Étape 1 - Requête utilisateur :}{23}{}%
+\contentsline {paragraph}{Étape 2 - Analyse et fusion :}{24}{}%
+\contentsline {paragraph}{Étape 3 - Consultation de l'index :}{24}{}%
+\contentsline {paragraph}{Étape 4 --- Calcul du score et ranking.}{24}{}%
+\contentsline {section}{\numberline {5.2}Types de requêtes}{24}{}%
+\contentsline {paragraph}{Requête textuelle :}{24}{}%
+\contentsline {paragraph}{Recherche visuelle inversée :}{25}{}%
+\contentsline {paragraph}{Caméra en direct - Google Lens :}{25}{}%
+\contentsline {paragraph}{Recherche multimodale - Circle to Search :}{25}{}%
+\contentsline {section}{\numberline {5.3}Mesures de similarité}{25}{}%
+\contentsline {section}{\numberline {5.4}Recherche des k plus proches voisins (k-NN)}{26}{}%
+\contentsline {chapter}{\numberline {6}Évaluation des Performances}{27}{}%
+\contentsline {section}{\numberline {6.1}Matrice de confusion}{27}{}%
+\contentsline {section}{\numberline {6.2}Cinq Métriques de pertinence}{27}{}%
+\contentsline {subsubsection}{Rappel}{28}{}%
+\contentsline {subsubsection}{Précision}{28}{}%
+\contentsline {subsubsection}{F1-Score}{28}{}%
+\contentsline {subsubsection}{Average Precision (AP)}{28}{}%
+\contentsline {subsubsection}{NDCG (Normalized Discounted Cumulative Gain)}{28}{}%
+\contentsline {section}{\numberline {6.3}Application à Google Images}{29}{}%
+\contentsline {chapter}{\numberline {7}Étude de Cas : Google Images en Action}{30}{}%
+\contentsline {section}{\numberline {7.1}Cas 1 - Requête Textuelle : « chat persan blanc »}{30}{}%
+\contentsline {subsection}{\numberline {7.1.1}Contexte}{30}{}%
+\contentsline {subsection}{\numberline {7.1.2}Déroulement étape par étape}{31}{}%
+\contentsline {section}{\numberline {7.2}Cas 2 - Requête Visuelle : Google Lens sur une fleur inconnue}{32}{}%
+\contentsline {subsection}{\numberline {7.2.1}Descripteurs extraits de l'image-requête}{32}{}%
+\contentsline {subsection}{\numberline {7.2.2}Recherche k-NN via LSH}{32}{}%
+\contentsline {section}{\numberline {7.3}Cas 3 - Évaluation quantitative}{33}{}%
+\contentsline {subsection}{\numberline {7.3.1}Données de l'exemple}{33}{}%
+\contentsline {subsubsection}{Calcul détaillé des métriques}{34}{}%
+\contentsline {paragraph}{Précision@10.}{34}{}%
+\contentsline {paragraph}{Rappel.}{34}{}%
+\contentsline {paragraph}{F1-Score.}{34}{}%
+\contentsline {paragraph}{NDCG@5.}{34}{}%
+\contentsline {subsection}{\numberline {7.3.2}Synthèse comparative}{35}{}%
+\contentsline {chapter}{\numberline {8}Conclusion et Perspectives}{36}{}%
+\contentsline {section}{\numberline {8.1}Synthèse}{36}{}%
+\contentsline {section}{\numberline {8.2}Défis persistants}{36}{}%
+\contentsline {section}{\numberline {8.3}Perspectives 2025--2026}{37}{}%

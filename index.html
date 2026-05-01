@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indexation et Recherche des Images — Fiches de Révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --white:#ffffff; --bg:#f7f7f5; --border:#e8e8e4; --border2:#d0d0ca;
+  --text1:#111110; --text2:#6b6b63; --text3:#a8a8a0;
+  --ch1:#7c3aed; --ch1-bg:#f5f3ff; --ch1-mid:#c4b5fd;
+  --ch2:#0369a1; --ch2-bg:#eff6ff; --ch2-mid:#93c5fd;
+  --ch3:#15803d; --ch3-bg:#f0fdf4; --ch3-mid:#86efac;
+  --ch4:#b45309; --ch4-bg:#fffbeb; --ch4-mid:#fcd34d;
+  --ex:#dc2626; --ex-bg:#fff5f5; --ex-mid:#fca5a5;
+  --code-bg:#f4f4f0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text1);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+/* HEADER */
+header{background:var(--white);border-bottom:1px solid var(--border);padding:3rem 2rem 2.5rem;}
+.header-inner{max-width:1200px;margin:0 auto;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border:1px solid var(--border);border-radius:100px;padding:5px 14px;margin-bottom:1.5rem;}
+.eyebrow-dot{width:6px;height:6px;background:#22c55e;border-radius:50%;}
+header h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.12;margin-bottom:.6rem;}
+header h1 em{font-style:normal;color:var(--text2);font-weight:300;}
+header p{color:var(--text2);font-size:.93rem;max-width:560px;line-height:1.75;font-weight:300;margin-bottom:2rem;}
+.header-meta{display:flex;gap:2rem;flex-wrap:wrap;}
+.meta-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);}
+.meta-item i{color:var(--text3);font-size:12px;}
+.meta-item strong{color:var(--text1);font-weight:500;}
+
+/* STICKY NAV */
+.snav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.snav-inner{max-width:1200px;margin:0 auto;padding:.7rem 2rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;}
+.search-wrap{position:relative;flex:1;min-width:180px;max-width:320px;}
+.search-wrap i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;pointer-events:none;}
+input[type="text"]{width:100%;padding:8px 12px 8px 32px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text1);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s,box-shadow .15s;}
+input[type="text"]:focus{border-color:var(--border2);box-shadow:0 0 0 3px rgba(0,0,0,.04);}
+input[type="text"]::placeholder{color:var(--text3);}
+.tabs{display:flex;gap:3px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px;flex-wrap:wrap;}
+.tab{padding:6px 12px;border-radius:6px;border:none;background:transparent;color:var(--text2);font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.tab:hover:not(.active){color:var(--text1);}
+.tab.active{background:var(--white);color:var(--text1);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);}
+.nav-count{font-size:12px;font-family:'DM Mono',monospace;color:var(--text3);margin-left:auto;}
+.nav-count strong{color:var(--text1);}
+
+/* MAIN */
+main{max-width:1200px;margin:0 auto;padding:2.5rem 2rem 5rem;}
+
+/* CHAPTER BLOCK */
+.ch-block{margin-bottom:3.5rem;}
+.ch-header{display:flex;align-items:center;gap:14px;margin-bottom:2rem;padding-bottom:1.2rem;border-bottom:1.5px solid var(--border);}
+.ch-pill{font-size:10.5px;font-family:'DM Mono',monospace;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px;border-radius:6px;white-space:nowrap;}
+.ch1 .ch-pill{background:var(--ch1-bg);color:var(--ch1);border:1px solid var(--ch1-mid);}
+.ch2 .ch-pill{background:var(--ch2-bg);color:var(--ch2);border:1px solid var(--ch2-mid);}
+.ch3 .ch-pill{background:var(--ch3-bg);color:var(--ch3);border:1px solid var(--ch3-mid);}
+.ch4 .ch-pill{background:var(--ch4-bg);color:var(--ch4);border:1px solid var(--ch4-mid);}
+.ex-block .ch-pill{background:var(--ex-bg);color:var(--ex);border:1px solid var(--ex-mid);}
+.ch-header-text h2{font-size:1.05rem;font-weight:600;letter-spacing:-.01em;}
+.ch-header-text p{font-size:12px;color:var(--text3);margin-top:2px;font-weight:300;}
+
+/* SECTION DIVIDER */
+.sec-div{display:flex;align-items:center;gap:10px;margin:2rem 0 1.1rem;}
+.sec-icon{width:28px;height:28px;border-radius:7px;background:var(--white);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:11px;flex-shrink:0;}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);white-space:nowrap;}
+.sec-line{flex:1;height:1px;background:var(--border);}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:9px;}
+.grid-wide{display:grid;grid-template-columns:1fr;gap:9px;}
+
+/* CARD BASE */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.card:hover{border-color:var(--border2);box-shadow:0 2px 10px rgba(0,0,0,.055);}
+.card.open{box-shadow:0 2px 14px rgba(0,0,0,.07);}
+.ch1-card.open{border-color:var(--ch1-mid);}
+.ch2-card.open{border-color:var(--ch2-mid);}
+.ch3-card.open{border-color:var(--ch3-mid);}
+.ch4-card.open{border-color:var(--ch4-mid);}
+.ex-card.open{border-color:var(--ex-mid);}
+
+/* CARD HEAD */
+.card-head{padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:11px;}
+.card-ico{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:13px;flex-shrink:0;transition:all .15s;}
+.ch1-card.open .card-ico{background:var(--ch1-bg);border-color:var(--ch1-mid);color:var(--ch1);}
+.ch2-card.open .card-ico{background:var(--ch2-bg);border-color:var(--ch2-mid);color:var(--ch2);}
+.ch3-card.open .card-ico{background:var(--ch3-bg);border-color:var(--ch3-mid);color:var(--ch3);}
+.ch4-card.open .card-ico{background:var(--ch4-bg);border-color:var(--ch4-mid);color:var(--ch4);}
+.ex-card.open .card-ico{background:var(--ex-bg);border-color:var(--ex-mid);color:var(--ex);}
+.card-meta{flex:1;min-width:0;}
+.card-tag{font-size:10.5px;font-family:'DM Mono',monospace;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;transition:color .15s;}
+.ch1-card.open .card-tag{color:var(--ch1);}
+.ch2-card.open .card-tag{color:var(--ch2);}
+.ch3-card.open .card-tag{color:var(--ch3);}
+.ch4-card.open .card-tag{color:var(--ch4);}
+.ex-card.open .card-tag{color:var(--ex);}
+.card-title{font-size:13.5px;font-weight:600;color:var(--text1);line-height:1.35;letter-spacing:-.01em;}
+.card-chev{width:24px;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:10px;flex-shrink:0;transition:transform .2s,background .15s;margin-top:3px;}
+.card.open .card-chev{transform:rotate(180deg);background:var(--border);}
+
+/* CARD BODY */
+.card-body{display:none;border-top:1px solid var(--border);}
+.card.open .card-body{display:block;}
+
+/* DEF FRENCH */
+.def-fr-wrap{padding:1rem 1.1rem;border-bottom:1px solid var(--border);}
+.blk-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:7px;}
+.def-fr{font-size:13.5px;color:var(--text2);line-height:1.78;}
+.def-fr strong{color:var(--text1);font-weight:600;}
+.def-fr code{font-family:'DM Mono',monospace;font-size:12px;background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text1);}
+.def-fr .formula{font-family:'DM Mono',monospace;font-size:13px;background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;display:block;color:var(--text1);text-align:center;}
+
+/* STEPS — for algorithms */
+.steps-wrap{padding:1rem 1.1rem;border-bottom:1px solid var(--border);background:var(--bg);}
+.steps-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.step-list{display:flex;flex-direction:column;gap:8px;}
+.step-item{display:flex;gap:10px;align-items:flex-start;}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px;}
+.ch1-card .step-num{background:var(--ch1-bg);color:var(--ch1);border:1px solid var(--ch1-mid);}
+.ch2-card .step-num{background:var(--ch2-bg);color:var(--ch2);border:1px solid var(--ch2-mid);}
+.ch3-card .step-num{background:var(--ch3-bg);color:var(--ch3);border:1px solid var(--ch3-mid);}
+.ch4-card .step-num{background:var(--ch4-bg);color:var(--ch4);border:1px solid var(--ch4-mid);}
+.ex-card .step-num{background:var(--ex-bg);color:var(--ex);border:1px solid var(--ex-mid);}
+.step-text{font-size:13px;color:var(--text2);line-height:1.7;flex:1;}
+.step-text strong{color:var(--text1);}
+.step-text code{font-family:'DM Mono',monospace;font-size:12px;background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text1);}
+
+/* TABLE */
+.table-wrap{padding:1rem 1.1rem;border-bottom:1px solid var(--border);overflow-x:auto;}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{background:var(--bg);border:1px solid var(--border);padding:8px 12px;text-align:left;font-weight:600;color:var(--text1);}
+.tbl td{border:1px solid var(--border);padding:7px 12px;color:var(--text2);}
+.tbl td strong{color:var(--text1);}
+
+/* DEF ARABIC */
+.def-ar-wrap{padding:1rem 1.1rem;background:var(--bg);}
+.blk-label-ar{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.ar-pip{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ch1-card .ar-pip{background:var(--ch1);}
+.ch2-card .ar-pip{background:var(--ch2);}
+.ch3-card .ar-pip{background:var(--ch3);}
+.ch4-card .ar-pip{background:var(--ch4);}
+.ex-card .ar-pip{background:var(--ex);}
+.def-ar{font-size:13.5px;color:var(--text1);line-height:1.9;direction:rtl;text-align:right;border-right:2px solid var(--border2);padding-right:12px;}
+.ch1-card .def-ar{border-right-color:var(--ch1-mid);}
+.ch2-card .def-ar{border-right-color:var(--ch2-mid);}
+.ch3-card .def-ar{border-right-color:var(--ch3-mid);}
+.ch4-card .def-ar{border-right-color:var(--ch4-mid);}
+.ex-card .def-ar{border-right-color:var(--ex-mid);}
+
+/* CODE */
+.code-wrap{padding:0 1.1rem 1rem;background:var(--bg);}
+.code-block{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:11px 13px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);overflow-x:auto;white-space:pre;line-height:1.75;}
+.code-block .kw{color:#7c3aed;}.code-block .fn{color:#0369a1;}.code-block .str{color:#15803d;}.code-block .cmt{color:var(--text3);font-style:italic;}.code-block .num{color:#b45309;}
+
+/* EXERCISE CARD SPECIAL */
+.ex-question{padding:1rem 1.1rem;border-bottom:1px solid var(--border);background:#fff5f5;}
+.ex-q-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ex);margin-bottom:7px;}
+.ex-q-text{font-size:13.5px;color:var(--text1);line-height:1.75;font-weight:500;}
+.ex-solution{padding:1rem 1.1rem;border-bottom:1px solid var(--border);}
+.solution-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+.solution-toggle span{font-size:12px;font-weight:600;color:var(--ex);letter-spacing:.04em;text-transform:uppercase;font-family:'DM Mono',monospace;}
+.solution-toggle .s-chev{font-size:10px;color:var(--ex);transition:transform .2s;}
+.solution-toggle.open .s-chev{transform:rotate(180deg);}
+.solution-body{display:none;margin-top:12px;}
+.solution-toggle.open + .solution-body{display:block;}
+.sol-step{margin-bottom:10px;}
+.sol-step-head{font-size:12px;font-weight:600;color:var(--text1);margin-bottom:4px;}
+.sol-content{font-size:13px;color:var(--text2);line-height:1.75;}
+.sol-content .formula{font-family:'DM Mono',monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;display:block;color:var(--text1);}
+.sol-content strong{color:var(--text1);}
+.sol-matrix{font-family:'DM Mono',monospace;font-size:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:pre;}
+.answer-badge{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:#15803d;margin-top:8px;}
+
+/* EMPTY & FOOTER */
+.empty{text-align:center;padding:5rem 2rem;color:var(--text3);}
+.empty i{font-size:2rem;margin-bottom:1rem;display:block;}
+.empty p{font-size:14px;}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:12px;color:var(--text3);background:var(--white);font-family:'DM Mono',monospace;}
+footer a{color:var(--text2);text-decoration:none;}
+footer a:hover{color:var(--text1);}
+#scrollTop{position:fixed;bottom:1.5rem;right:1.5rem;width:40px;height:40px;background:var(--text1);color:var(--white);border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;z-index:200;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;box-shadow:0 2px 12px rgba(0,0,0,.15);}
+#scrollTop.show{opacity:1;transform:translateY(0);}
+#scrollTop:hover{background:#333;}
+.hidden{display:none!important;}
+@media(max-width:640px){main{padding:1.5rem 1rem 3rem;}.grid{grid-template-columns:1fr;}header,.snav-inner{padding-left:1rem;padding-right:1rem;}.nav-count{display:none;}.tabs{gap:2px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>ISIG Kairouan · Mastère SII · 2025–2026 · Dr. Abir BAAZAOUI</div>
+    <h1>Indexation et Recherche<br><em>des Images — IRI</em></h1>
+    <p>Fiches complètes avec définitions, méthodes, formules détaillées étape par étape et exercices corrigés. Cliquez sur une carte pour voir le contenu + explication en dialecte tunisien.</p>
+    <div class="header-meta">
+      <div class="meta-item"><i class="fa-solid fa-layer-group"></i><strong id="total-count">—</strong> fiches</div>
+      <div class="meta-item"><i class="fa-solid fa-book-open"></i><strong>4</strong> chapitres</div>
+      <div class="meta-item"><i class="fa-solid fa-flask"></i><strong>Exercices</strong> corrigés</div>
+    </div>
+  </div>
+</header>
+
+<div class="snav">
+  <div class="snav-inner">
+    <div class="search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="search" placeholder="Rechercher…" oninput="applyFilter()">
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchCh('all',this)">Tout</button>
+      <button class="tab" onclick="switchCh('ch1',this)">Ch.I</button>
+      <button class="tab" onclick="switchCh('ch2',this)">Ch.II</button>
+      <button class="tab" onclick="switchCh('ch3',this)">Ch.III</button>
+      <button class="tab" onclick="switchCh('ch4',this)">Ch.IV</button>
+      <button class="tab" onclick="switchCh('ex',this)">Exercices</button>
+    </div>
+    <div class="nav-count"><strong id="vis-count">—</strong> fiches</div>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer>IRI — Indexation et Recherche des Images · Dr. Abir BAAZAOUI · ISIG Kairouan · 2025–2026 · <a href="#"><i class="fa-brands fa-github"></i> GitHub Pages</a></footer>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ─────────────── DATA ─────────────── */
+const DATA = {
+ch1:{label:'Chapitre I',sub:'Introduction — Rappels TI, Définitions, Historique SRIM',color:'ch1',sections:[
+  {title:'Rappels sur le Traitement d\'Images',icon:'fa-solid fa-image',cards:[
+    {id:'c1s1',tag:'TI',title:'Image numérique — Définition',wide:false,
+     fr:'Une <strong>image numérique</strong> est composée d\'un ensemble fini d\'éléments appelés <strong>pixels</strong> (picture elements). En 3D, on parle de <strong>voxels</strong>. L\'image est caractérisée par sa <strong>largeur</strong> (nombre de colonnes) et sa <strong>hauteur</strong> (nombre de lignes). Le pixel est codé en binaire après échantillonnage et quantification.',
+     steps:[{n:'1',t:'Échantillonnage',c:'On discrétise l\'image continue → <strong>R(x,y) = I(x,y)</strong>. Chaque pixel correspond à une position dans la grille (x, y).'},{n:'2',t:'Quantification',c:'On associe à chaque pixel une valeur numérique de niveau de gris (ex. 0 à 7 pour 3 bits par pixel).'},{n:'3',t:'Codage binaire',c:'Chaque valeur est codée en binaire. Exemple : niveau 5 → <code>101</code>. Stockage dans la mémoire.'},{n:'4',t:'Visualisation',c:'On reconstruit l\'image à partir des valeurs binaires stockées.'}],
+     ar:'الصورة الرقمية هي مجموعة من النقاط الصغيرة تسمى pixels. كل pixel عنده قيمة رقمية تمثل لونه أو درجة رماديته. العملية: نأخذ صورة حقيقية → نقسمها لشبكة من pixels → نعطي لكل واحدة رقم → نحولها لكود ثنائي → نخزنها. الصورة = مصفوفة أرقام.'},
+    {id:'c1s2',tag:'TI',title:'Histogramme d\'une image',wide:false,
+     fr:'L\'<strong>histogramme</strong> représente la distribution des valeurs des niveaux de gris (NG) dans une image. Il indique pour chaque niveau de gris combien de pixels ont cette valeur.<br><br>• <strong>Histogramme NG</strong> : distribution des niveaux de gris.<br>• <strong>Histogramme couleurs</strong> : distribution séparée pour R, G, B.<br>• <strong>Étirement d\'histogramme</strong> : redistribuer les NG pour qu\'ils occupent toute la plage de nuances (0 à 255).<br>• <strong>Égalisation d\'histogramme</strong> : équilibrer la distribution des pixels dans la dynamique.',
+     ar:'الهيستوغرام هو رسم بياني يبين توزيع قيم البيكسلات في الصورة. المحور الأفقي = قيمة النيفو الرمادي (0 إلى 255)، المحور العمودي = عدد البيكسلات بهذه القيمة. الفائدة: تعرف إذا الصورة فاتحة، داكنة، أو عندها تباين كافي. الـ Étirement يوسّع القيم لتملأ كل النطاق. الـ Égalisation توزع البيكسلات بالتساوي.'},
+    {id:'c1s3',tag:'TI',title:'Filtrage d\'image',wide:false,
+     fr:'Le <strong>filtrage</strong> est une opération appliquée sur l\'image pour modifier ses caractéristiques. Deux types principaux :<br><br>• <strong>Filtre passe-bas</strong> : lissage et élimination du bruit. Méthodes : filtrage linéaire (convolution de masque) et filtrage non linéaire.<br>• <strong>Filtre passe-haut</strong> : détection des contours. Méthodes : détection des maximums locaux du Gradient ou passages par zéro du Laplacien.<br>• <strong>Effet de bords</strong> : problème aux bords de l\'image. Solutions : Mise à zéro, effet miroir, conserver ou enlever les bords.',
+     ar:'الفلتر هو عملية تُطبَّق على الصورة لتغيير شكلها. الفلتر passe-bas يمسح الضوضاء ويلسّن الصورة — يعني يخلي الصورة "ناعمة". الفلتر passe-haut يحدد الحواف والخطوط في الصورة. طريقة التطبيق: نأخذ نافذة صغيرة (kernel) ونحركها على الصورة ونحسب الناتج في كل موضع — هذا يسمى convolution.'},
+    {id:'c1s4',tag:'TI',title:'Gestion des images massives',wide:false,
+     fr:'La croissance massive des images (1930 milliards en 2024) pose la question : <strong>comment gérer le nombre énorme des images acquises chaque jour ?</strong><br><br>Stratégies :<br>• <strong>Stockage efficace</strong> : Cloud (Amazon S3, Google Cloud), fichiers distribués (HDFS), compression (JPEG 2000, WebP, HEIF).<br>• <strong>Organisation et Indexation</strong> : Métadonnées, CBIR (Content-Based Image Retrieval), extraction de caractéristiques visuelles.',
+     ar:'في العالم يُلتقط أكثر من 1930 مليار صورة في السنة! هذا الرقم الهائل يستوجب استراتيجيات ذكية: أولاً التخزين السحابي مثل Google Cloud أو Amazon S3 — ثانياً الضغط (Compression) لتصغير حجم الملفات — ثالثاً الفهرسة الذكية (Indexation) باستخدام محتوى الصورة نفسها (CBIR). هذا هو موضوع هذا الكورس كله!'},
+  ]},
+  {title:'Définitions — SRIM',icon:'fa-solid fa-database',cards:[
+    {id:'c1d1',tag:'Définitions',title:'Recherche d\'Information (RI)',wide:false,
+     fr:'La <strong>Recherche d\'Information (RI ou IR)</strong> est une branche de l\'informatique qui s\'intéresse à la <strong>sélection d\'information</strong> (image) dans une grande collection (base de données) selon un besoin d\'information.<br><br>⚠️ Ce n\'est <em>pas</em> la simple disponibilité d\'informations, mais leur <strong>sélection et identification</strong> → trouver au bon moment l\'information utile.',
+     ar:'البحث عن المعلومات (RI) هو فرع من علم الحاسوب يهتم بإيجاد المعلومة المناسبة من قاعدة بيانات ضخمة. في حالتنا: المعلومة = صورة. المشكلة ليست وجود الصورة في قاعدة البيانات — المشكلة هي إيجادها بسرعة ودقة وفي الوقت المناسب. هذا هو هدف الكورس بالكامل.'},
+    {id:'c1d2',tag:'Définitions',title:'SRIM — Système de Recherche d\'Images',wide:false,
+     fr:'Un <strong>SRIM (Système de Recherche d\'Images)</strong> est un système informatique (ensemble de programmes) qui retourne, à partir d\'une BD, les images dont le <strong>contenu correspond le mieux</strong> à un besoin utilisateur exprimé par une requête.<br><br>• But : retrouver les <strong>images pertinentes</strong> sous forme d\'une <strong>liste ordonnée</strong> selon les estimations de pertinence.<br>• C\'est à l\'utilisateur d\'extraire l\'information à partir des résultats fournis.',
+     ar:'SRIM هو البرنامج الذكي الذي يجيب على سؤال المستخدم "أعطيني صور مشابهة لهذه". يستقبل طلب (requête) من المستخدم — يبحث في قاعدة البيانات — ويعيد قائمة مرتبة من الصور الأكثر مشابهة. مثل Google Images لكن يمكن تخصيصه لمجال معين كالطب أو الأمن أو التجارة.'},
+    {id:'c1d3',tag:'Définitions',title:'Pertinence — Définition et niveaux',wide:false,
+     fr:'La <strong>pertinence</strong> est la mesure de correspondance entre une image et le besoin de l\'utilisateur. Deux niveaux :<br><br>• <strong>Niveau utilisateur</strong> (pertinence subjective/cognitive) : satisfaction de l\'utilisateur selon ses préférences personnelles.<br>• <strong>Niveau système</strong> (pertinence algorithmique/objective) : valeur de similarité calculée entre image et requête selon des critères quantifiables (pertinence thématique, qualité, fiabilité, temporelle...).',
+     ar:'الـ Pertinence هي مقياس مدى ملاءمة الصورة المُسترجعة لاحتياج المستخدم. عندها مستويين: المستوى الأول هو رأي المستخدم الشخصي (نفسية ومذاقية) — المستوى الثاني هو ما يحسبه النظام رياضياً (درجة التشابه). المشكلة الكبرى هي الفجوة بين الاثنين: النظام يقول "متشابهان" والمستخدم يقول "لا يعجبني"!'},
+    {id:'c1d4',tag:'Définitions',title:'Métriques de pertinence',wide:false,
+     fr:'5 mesures pour évaluer la qualité d\'un SRIM :<br><br><span class="formula">Rappel(q) = ResPert(q) / Pert(q)</span><span class="formula">Précision(q) = ResPert(q) / Res(q)</span><span class="formula">F1 = 2 × [Rappel × Précision] / [Rappel + Précision]</span><span class="formula">AP = Σ[P@r × rel(r)] / Pert(q)</span><span class="formula">DCG@k(q) = Σ [2^rel(r)−1] / (r+1)</span><br>• <strong>Rappel</strong> : proportion d\'images pertinentes retrouvées<br>• <strong>Précision</strong> : proportion d\'images pertinentes parmi les résultats<br>• <strong>F1</strong> : combine Rappel et Précision<br>• <strong>AP</strong> : précision moyenne<br>• <strong>DCG</strong> : gain cumulé pondéré par la position',
+     ar:'خمسة مقاييس لتقييم جودة نظام البحث: الـ Rappel يقيس كم صورة مهمة وجدناها من مجموع الصور المهمة في قاعدة البيانات — الـ Précision يقيس كم صورة صحيحة من الصور التي أعادها النظام — F1 يجمع الاثنين في رقم واحد — AP يحسب متوسط الدقة — DCG يعطي أهمية لترتيب النتائج. الـ Rappel عالي = ما فاتنا شيء. الـ Précision عالية = ما جبنا غلط.'},
+    {id:'c1d5',tag:'Définitions',title:'Matrice de Confusion',wide:false,
+     fr:'La <strong>Matrice de Confusion</strong> évalue les performances d\'un système :<br><br>• <strong>VP (Vrais Positifs)</strong> : images pertinentes correctement retrouvées ✅<br>• <strong>VN (Vrais Négatifs)</strong> : images non pertinentes correctement rejetées ✅<br>• <strong>FP (Faux Positifs)</strong> : images non pertinentes classées pertinentes ⚠️ — erreur type I (augmente inutilement les résultats, éliminable)<br>• <strong>FN (Faux Négatifs)</strong> : images pertinentes classées non pertinentes 🚫 — erreur type II (dangereux, non détectable par l\'utilisateur)<br><br>→ <span class="formula">Sensibilité = VP/(VP+FN)</span><span class="formula">Spécificité = VN/(VN+FP)</span><span class="formula">Précision = VP/(VP+FP)</span>',
+     ar:'الـ Matrice de Confusion هي جدول يقارن ما قاله النظام مع الحقيقة. VP: النظام قال "صحيح" والحقيقة "صحيح" → ممتاز. VN: النظام قال "خطأ" والحقيقة "خطأ" → ممتاز. FP: النظام قال "صحيح" والحقيقة "خطأ" → خطأ من نوع 1، يمكن المستخدم يشيله. FN: النظام قال "خطأ" والحقيقة "صحيح" → خطأ من نوع 2، خطير جداً لأن المستخدم ما يشوفوش.'},
+    {id:'c1d6',tag:'Définitions',title:'Architecture d\'un SRIM',wide:false,
+     fr:'Un SRIM fonctionne en 2 phases :<br><br><strong>Phase 1 — Indexation hors-ligne :</strong><br>Base d\'images → <strong>Extraction de signature</strong> → Base d\'index (stockage des descripteurs visuels)<br><br><strong>Phase 2 — Recherche en-ligne :</strong><br>Image requête → Extraction de signature → <strong>Mesure de similarité</strong> (comparaison avec la base d\'index) → Résultats classés<br><br>→ Dans l\'indexation : caractéristiques extraites → descripteur visuel (vecteur numérique).<br>→ Dans la recherche : similarité entre descripteurs → liste ordonnée.',
+     ar:'SRIM يشتغل في مرحلتين: المرحلة 1 (offline): نأخذ كل صورة في قاعدة البيانات → نستخرج منها "بصمة" (descripteur = وصف رقمي) → نحفظ كل البصمات في قاعدة الـ index. المرحلة 2 (online): لما يبعث المستخدم صورة → نستخرج بصمتها → نقارنها بكل البصمات المحفوظة → نرجع الأقرب. السرعة = الـ indexation الجيدة.'},
+  ]},
+  {title:'Historique & Domaines d\'application',icon:'fa-solid fa-timeline',cards:[
+    {id:'c1h1',tag:'Historique',title:'Évolution des SRIM (1970→Présent)',wide:false,
+     fr:'<strong>1970-1980</strong> : Indexation manuelle → métadonnées textuelles (titres, mots-clés).<br><strong>1990</strong> : CBIR (Content-Based Image Retrieval) → recherche selon caractéristiques visuelles. Premier système : <strong>QBIC par IBM (1995)</strong>.<br><strong>2000</strong> : Web et moteurs visuels → Google Images (2001), indexation par métadonnées + analyse contextuelle.<br><strong>2010</strong> : Deep Learning → réseaux de neurones pour la recherche visuelle. <strong>Google Reverse Image Search (2011)</strong>.<br><strong>2020-Présent</strong> : IA générative → compréhension sémantique (OpenAI, 2021).',
+     ar:'تاريخ البحث في الصور: البداية كانت يدوية تماماً — الناس يكتبون وصفاً لكل صورة. بعدها في التسعينيات جاء CBIR (IBM) اللي يبحث حسب المحتوى المرئي مباشرة. في 2000 ظهرت Google Images. في 2010 الـ Deep Learning غيّر كل شيء — الآن أنظمة مثل ChatGPT تفهم محتوى الصورة سيمانتياً. التطور سريع جداً!'},
+    {id:'c1h2',tag:'Domaines',title:'Domaines d\'application des SRIM',wide:false,
+     fr:'Les SRIM s\'appliquent dans de nombreux domaines :<br>• <strong>Internet</strong> : Google Images, Bing, Yahoo Image Search<br>• <strong>Recherche d\'image inversée</strong> : Google Lens, TinEye, Yandex<br>• <strong>CBIR</strong> : IBM IMARS, Flickr API, Adobe Stock Visual Search<br>• <strong>Réseaux sociaux</strong> : Facebook DeepFace, Pinterest Visual Search, Instagram<br>• <strong>Médical</strong> : PACS (archivage hospitalier), MedPix<br>• <strong>Banques d\'images</strong> : Shutterstock, Getty Images, Pexels<br>• <strong>Sécurité</strong> : reconnaissance faciale, vidéo-surveillance<br>• <strong>Satellite</strong> : imagerie aérienne et cartographique',
+     ar:'تطبيقات SRIM في كل مكان: في الإنترنت كيف Google Images — في المستشفيات لأرشفة الصور الطبية (PACS) — في الأمن للتعرف على الوجوه — في الفضاء للصور الساتلية — في الموضة لإيجاد ملابس مشابهة — في الشبكات الاجتماعية كيف Pinterest اللي يبحث بالصورة. كل مجال عنده متطلباته الخاصة.'},
+  ]},
+]},
+
+ch2:{label:'Chapitre II',sub:'Méthodes d\'indexation logique d\'images',color:'ch2',sections:[
+  {title:'Introduction à l\'Indexation',icon:'fa-solid fa-list-ol',cards:[
+    {id:'c2i1',tag:'Introduction',title:'Indexation logique vs physique',wide:false,
+     fr:'La phase d\'<strong>indexation hors-ligne</strong> comprend deux phases :<br><br>① <strong>Indexation logique</strong> : associe des mots-clés ou des caractéristiques visuelles pertinents à une image selon son contenu et sa signification. Deux approches : basée sur le texte (métadonnées) et basée sur le contenu (CBIR).<br><br>② <strong>Indexation physique</strong> : détermine une structure efficace d\'accès aux données (arbres B, R, quaternaires…) pour retrouver rapidement une image.<br><br>→ Un SRIM performant nécessite une indexation logique <strong>pertinente</strong> ET une indexation physique avec <strong>accès rapide</strong>.',
+     ar:'الـ Indexation هي تحضير الصور للبحث. لها نوعان: الـ indexation logique تستخرج "وصفاً" من الصورة (رقمي أو نصي) — والـ indexation physique تنظم هذه الأوصاف في هياكل بيانات ذكية (أشجار) باش يكون البحث سريع. بدون indexation جيدة → البحث بطيء وغير دقيق.'},
+    {id:'c2i2',tag:'Introduction',title:'Caractéristiques globales vs locales',wide:false,
+     fr:'Chaque caractéristique peut être calculée sur :<br>• <strong>Image entière</strong> : un seul descripteur pour toute l\'image.<br>• <strong>Découpage en grille</strong> : division de l\'image en cellules régulières, descripteur par cellule.<br>• <strong>Découpage par segmentation</strong> : division selon les régions de l\'image (contenu sémantique), descripteur par région.<br><br>Les caractéristiques <strong>globales</strong> sont simples mais moins précises. Les caractéristiques <strong>locales</strong> sont plus précises mais plus coûteuses en calcul.',
+     ar:'يمكن حساب الـ descripteur على الصورة كلها (global) أو على أجزاء منها (local). الـ Global: سريع لكن قد يفقد التفاصيل. الـ Local بالـ grille: نقسم الصورة لمربعات ونحسب descriptor لكل مربع. الـ Local بالـ segmentation: أذكى، نقسم حسب المحتوى (الشجرة، السماء، الجبل). كلما كان أدق كان أفضل لكن أبطأ.'},
+  ]},
+  {title:'Indexation basée sur les Métadonnées (Texte)',icon:'fa-solid fa-tag',cards:[
+    {id:'c2t1',tag:'Métadonnées',title:'Indexation textuelle — Principe',wide:false,
+     fr:'Depuis <strong>1980</strong> : annotation textuelle des images.<br><br>Données associées : type d\'image, titre, auteur, conditions de prise de vue, mots-clés, lieu, date...<br><br><strong>Stockage des métadonnées :</strong><br>• <strong>Base de données relationnelle</strong> : MySQL, PostgreSQL (table ID, Type, Titre, Auteur, Conditions...)<br>• <strong>Fichier JSON</strong> : {\"type\":\"Photo\", \"titre\":\"...\", \"auteur\":\"...\", \"conditions\":\"...\"}<br><br>⚠️ Problème : le mot "Avocat" peut désigner le fruit ou la profession → ambiguïté sémantique → nécessité d\'une ontologie.',
+     ar:'الفهرسة بالنص: ندخل يدوياً معلومات عن كل صورة (العنوان، الكاتب، الموضوع...). هذه المعلومات تُحفظ في قاعدة بيانات أو ملف JSON. المشكلة الكبرى: الغموض اللغوي. "Avocat" تعني المحامي والأفوكادو في نفس الوقت! أو "Porte voile" تعني النقاب وشراع القارب! لهذا نحتاج Ontologie تحدد المعنى بدقة.'},
+    {id:'c2t2',tag:'Métadonnées',title:'Ontologie — Définition et structure',wide:false,
+     fr:'Une <strong>Ontologie</strong> modélise le contexte (objets/concepts et relations entre eux) pour lever toute ambiguïté d\'interprétation.<br><br><strong>5 composantes :</strong><br>① <strong>Concepts</strong> : objets matériels, notions ou idées<br>② <strong>Relations</strong> : liens entre instances de concepts<br>③ <strong>Fonctions</strong> : cas particuliers de relations<br>④ <strong>Axiomes</strong> : combinent concepts, relations et fonctions<br>⑤ <strong>Instances</strong> : éléments singuliers portant les connaissances<br><br><strong>Langages :</strong> SHOE, XML, RDF, <strong>OWL</strong> (le plus avancé, web sémantique).<br><br>✅ Prise en compte des aspects sémantiques. ⚠️ Vocabulaire limité, annotations subjectives.',
+     ar:'الـ Ontologie هي نظام ذكي لتنظيم المعرفة. بدلاً من مجرد كلمات → تحدد العلاقات بين المفاهيم. مثلاً في الطب: Radiographie هو نوع من imagerie médicale، ويصوّر poumon أو cœur. هكذا لما تبحث عن "صورة أشعة الصدر" → النظام يفهم المعنى الدقيق ولا يخلط. الـ OWL هو أقوى لغة للأنطولوجيا على الويب.'},
+  ]},
+  {title:'Indexation basée sur le Contenu — Couleur',icon:'fa-solid fa-palette',cards:[
+    {id:'c2c1',tag:'Couleur',title:'Descripteurs de couleur — Vue d\'ensemble',wide:false,
+     fr:'La <strong>couleur</strong> est le premier descripteur employé pour la recherche d\'images. Trois méthodes principales :<br><br>① <strong>Histogramme de couleurs</strong> : distribution des pixels dans chaque canal RGB ou HSV.<br>② <strong>Moments statistiques</strong> : moyenne (μ), variance (σ²), skewness — tendances générales des pixels.<br>③ <strong>Descripteurs de couleurs dominantes</strong> : K-means pour identifier les couleurs principales.',
+     ar:'الـ Couleur هو أول وأبسط وصف للصورة. ثلاث طرق رئيسية: الهيستوغرام يحسب عدد البيكسلات لكل لون — الـ Moments statistiques يحسب الوسط والتشتت والانحراف — والـ K-means يجد الألوان الغالبة في الصورة. الألوان مفيدة جداً للبحث: صور الغابات فيها أخضر كثير، صور البحر فيها أزرق كثير.'},
+    {id:'c2c2',tag:'Couleur',title:'Moments statistiques — Formules et calcul',wide:false,
+     fr:'Les <strong>Moments statistiques</strong> caractérisent la distribution des valeurs des pixels :<br><br><span class="formula">Moyenne : m₁ = (1/M×N) × ΣΣ I(x,y)</span><span class="formula">Variance : σ² = (1/M×N) × ΣΣ (I(x,y) − m₁)²</span><span class="formula">Skewness = (1/N) × Σ [(xᵢ−μ)/σ]³</span><br>• <strong>Moyenne</strong> : luminosité moyenne de l\'image.<br>• <strong>Variance</strong> : mesure la dispersion des NG autour de la moyenne (contraste).<br>• <strong>Skewness</strong> : degré d\'asymétrie de la distribution (>0 : distribution vers les hauts NG, <0 : vers les bas NG, =0 : symétrique).',
+     steps:[{n:'1',t:'Calculer la Moyenne',c:'Additionner toutes les valeurs de pixels puis diviser par le nombre total M×N.'},{n:'2',t:'Calculer la Variance',c:'Pour chaque pixel, soustraire la moyenne, élever au carré, sommer puis diviser par M×N.'},{n:'3',t:'Calculer le Skewness',c:'Pour chaque pixel : [(valeur − moyenne)/σ]³, sommer puis diviser par N.'}],
+     ar:'الـ Moments statistiques أرقام تلخص خصائص ألوان الصورة. الوسط m1 يقول لنا هل الصورة فاتحة أو داكنة بشكل عام. التباين σ² يقول لنا هل فيها تباين كبير أو الألوان متقاربة. الـ Skewness يقول لنا هل التوزيع منحاز للدرجات الفاتحة أو الداكنة. ثلاثة أرقام فقط = وصف موجز لألوان الصورة!'},
+    {id:'c2c3',tag:'Couleur',title:'K-means — Couleurs dominantes (Étapes détaillées)',wide:true,
+     fr:'La méthode <strong>K-means</strong> regroupe les couleurs similaires pour extraire les K couleurs principales de l\'image.',
+     steps:[{n:'1',t:'Initialisation',c:'Choisir K centres de clusters aléatoirement parmi les pixels de l\'image. Exemple K=4 : choisir 4 pixels aléatoires comme centres initiaux.'},{n:'2',t:'Affectation',c:'Pour chaque pixel de l\'image, calculer la distance Euclidienne avec chaque centre de cluster. Assigner le pixel au cluster le plus proche : d(pixel, centre) = √[(R₁-R₂)²+(G₁-G₂)²+(B₁-B₂)²]'},{n:'3',t:'Mise à jour des centres',c:'Recalculer le centre de chaque cluster = moyenne (R,G,B) de tous les pixels qui lui appartiennent. Nouveau_centre = (ΣR/n, ΣG/n, ΣB/n)'},{n:'4',t:'Répétition',c:'Répéter les étapes 2 et 3 jusqu\'à convergence (les centres ne changent plus ou nombre max d\'itérations atteint).'},{n:'5',t:'Résultat',c:'Les K centres finaux représentent les K couleurs dominantes. Ex : [ 35,41,55 ], [157,130,100], [86,105,118], [167,160,151].'}],
+     ar:'K-means لإيجاد الألوان الغالبة: أولاً اختر K نقاط عشوائية كمراكز → بعدها لكل بيكسل احسب المسافة لكل مركز وألحقه بالأقرب → بعدها حدّث المراكز بحساب متوسط ألوان كل مجموعة → كرر حتى يستقر. النتيجة: K لون يمثلون ألوان الصورة الرئيسية. مفيد جداً للفهرسة والبحث.'},
+  ]},
+  {title:'Indexation basée sur le Contenu — Forme',icon:'fa-solid fa-shapes',cards:[
+    {id:'c2f1',tag:'Forme',title:'Descripteurs de forme — Propriétés',wide:false,
+     fr:'La <strong>forme</strong> désigne l\'aspect général d\'un objet (son contour). Pour être efficace, une représentation de forme doit :<br><br>① <strong>Invariance aux transformations</strong> : même représentation pour translation, rotation, changement d\'échelle.<br>② <strong>Similarité préservée</strong> : formes similaires → représentations proches → recherche par distance.<br><br>Principales méthodes :<br>• Moments invariants de Hu<br>• Transformée de Fourier (Fourier Descriptors)<br>• HOG (Histogramme des Orientations de Gradients)<br>• Signature de la Courbure<br>• Transformée de Hough',
+     ar:'وصف الشكل (Forme) هو وصف لمحيط الأجسام في الصورة. الشرط الأساسي: لو دورنا الصورة أو غيرنا حجمها → نفس الوصف. وهذا يُسمى الـ Invariance. أهم خمس طرق: Moments de Hu، Fourier، HOG، Courbure، Hough. كل طريقة متخصصة في نوع معين من الأشكال.'},
+    {id:'c2f2',tag:'Forme',title:'Moments Invariants de Hu — Formules',wide:false,
+     fr:'Les <strong>invariants de moment de Hu</strong> (1962) décrivent la forme avec invariance à la translation, rotation et échelle.<br><br>Formules :<br><span class="formula">η_{p,q} = μ_{p,q} / (μ_{0,0})^γ &nbsp;&nbsp;&nbsp; γ = (p+q+2)/2</span><span class="formula">μ_{p,q} = ΣΣ (j−cⱼ)^p × (i−cᵢ)^q × M_{i,j}</span><br>où (cⱼ, cᵢ) est le centre de gravité de l\'image, M_{i,j} la valeur du pixel.<br><br>✅ Invariance aux transformations géométriques. ✅ Simple à implémenter.',
+     steps:[{n:'1',t:'Calculer le centre de gravité',c:'cⱼ = Σx·I(x,y)/ΣI(x,y) et cᵢ = Σy·I(x,y)/ΣI(x,y)'},{n:'2',t:'Calculer les moments centraux μ',c:'μ_{p,q} = ΣΣ (j−cⱼ)^p × (i−cᵢ)^q × M_{i,j} pour chaque (p,q)'},{n:'3',t:'Normaliser les moments',c:'η_{p,q} = μ_{p,q} / (μ_{0,0})^γ où γ=(p+q+2)/2. Cette normalisation garantit l\'invariance à l\'échelle.'},{n:'4',t:'Calculer les 7 invariants de Hu',c:'Combiner les η_{p,q} selon les 7 formules de Hu pour obtenir le vecteur descripteur final [h1,...,h7].'}],
+     ar:'Moments de Hu هي 7 أرقام تصف شكل الجسم وتبقى نفسها حتى لو دورناه أو غيرنا حجمه. الفكرة: احسب مركز الثقل للجسم → احسب اللحظات المركزية (كيفاش البيكسلات موزعة حول المركز) → طبّق معادلة Hu. النتيجة: وصف رقمي ثابت بغض النظر عن الموضع أو الحجم.'},
+    {id:'c2f3',tag:'Forme',title:'HOG — Histogramme des Orientations de Gradients (Étapes complètes)',wide:true,
+     fr:'Le <strong>HOG</strong> capture les caractéristiques structurelles d\'une forme via la répartition des orientations de gradient.',
+     steps:[{n:'1',t:'Redimensionner l\'image',c:'Redimensionner l\'image à <strong>64×128 pixels</strong>.'},{n:'2',t:'Diviser en cellules et blocs',c:'• Chaque cellule = 8×8 pixels → Total cellules : 8×16 = 128 cellules<br>• Combiner chaque 2×2 cellules en 1 bloc, chevauchement 50%<br>• Total blocs : 7×15 = 105 blocs'},{n:'3',t:'Calculer les gradients',c:'Appliquer les filtres de Sobel :<br><code>Gx = f(x+1,y) − f(x−1,y)</code><br><code>Gy = f(x,y+1) − f(x,y−1)</code>'},{n:'4',t:'Calculer magnitude et orientation',c:'<code>Magnitude : M(x,y) = √(Gx²+Gy²)</code><br><code>Orientation : θ(x,y) = arctan(Gy/Gx)</code>'},{n:'5',t:'Créer l\'histogramme (9 bins, 0°→180°)',c:'Pour chaque pixel dans chaque cellule : ajouter sa magnitude dans le bin correspondant à son orientation (0-19°→bin0, 20-39°→bin1, ..., 160-180°→bin8). <strong>Vote pondéré par la magnitude.</strong>'},{n:'6',t:'Normalisation du bloc',c:'Pour chaque bloc [a1,...,a36] :<br><code>K = √(a1²+a2²+...+a36²)</code><br><code>V_norm = (a1/K, a2/K, ..., a36/K)</code>'},{n:'7',t:'Vecteur HOG final',c:'Concaténer tous les histogrammes normalisés. <br>Taille = <strong>7 × 15 × 4 × 9 = 3780 dimensions</strong>'}],
+     ar:'HOG هو وصف للشكل بناءً على اتجاهات التدرجات. الفكرة: لكل جزء صغير من الصورة (8×8 pixels) → احسب في أي اتجاه تشير الحواف → عبّر عنها بـ histogram ذو 9 أقسام. بعدها اجمع 4 خلايا في bloc ونظّمها. النتيجة: وصف قوي مقاوم لتغيرات الإضاءة. يستخدم في التعرف على الأشخاص وقيادة السيارات الذكية.'},
+    {id:'c2f4',tag:'Forme',title:'Transformée de Fourier — Descripteurs de forme',wide:false,
+     fr:'La <strong>Transformée de Fourier (TF)</strong> analyse la distribution de fréquences des contours d\'un objet.<br><br><span class="formula">F(u,v) = Σ Σ f(x,y) × e^{−j2π(ux/M + vy/N)}</span><br>• La TF est <strong>complexe</strong> : partie réelle = amplitude, partie imaginaire = phase.<br>• <strong>⚠️ L\'amplitude seule ne suffit pas</strong> pour reconstruire l\'image : TF = amplitude × phase spectrale.<br>• <strong>TF Inverse (TFI)</strong> : reconstruit f(x,y) à partir de F(u,v).<br><br>✅ Utile pour formes complexes. ✅ Sensible aux variations locales.',
+     ar:'Fourier يحوّل الصورة من مجال المكان إلى مجال التردد. كل صورة يمكن تمثيلها كمجموع ترددات. التردد المنخفض = الشكل العام. التردد العالي = التفاصيل والحواف. هذا يساعد في وصف شكل المحيط (الـ contour) بشكل مضغوط. المشكلة: الـ amplitude وحده لا يكفي — نحتاج الـ phase أيضاً.'},
+    {id:'c2f5',tag:'Forme',title:'Tableau comparatif des méthodes de forme',wide:true,
+     table:{headers:['Méthode','Principe','Avantages','Utilisation'],rows:[['Moments de Hu','Moments géométriques invariants','Invariance rotation/échelle, simple','Reconnaissance d\'objets'],['Fourier Descriptors','Analyse fréquences des contours','Précis sur formes complexes','Classification de formes'],['HOG','Gradients orientés locaux','Très robuste, résistant à l\'éclairage','Détection d\'objets (piétons...)'],['Signature de courbure','Variation des contours','Invariant aux transformations','Analyse de bord'],['Transformée de Hough','Détection formes géométriques','Rapide et précis','Lignes, cercles, ellipses']]},
+     ar:'Tableau comparatif: Hu pour les objets → Fourier for complex shapes → HOG for pedestrian detection → Courbure for edge analysis → Hough for geometric shapes. اختار الطريقة حسب نوع الأشكال التي تبحث عنها.'},
+  ]},
+  {title:'Indexation basée sur le Contenu — Texture',icon:'fa-solid fa-grip',cards:[
+    {id:'c2x1',tag:'Texture',title:'Texture — Définition et méthodes',wide:false,
+     fr:'La <strong>texture</strong> représente les motifs répétitifs ou variations d\'intensité dans une image. Il n\'existe pas de définition formelle. Elle permet de pallier les problèmes de couleur quand les distributions sont proches.<br><br>Trois catégories de méthodes :<br>① <strong>Statistiques</strong> : GLCM (Matrice de Co-occurrence)<br>② <strong>Structurelles</strong> : Filtres de Gabor<br>③ <strong>Fréquentielles</strong> : Transformée en Ondelettes Discrète',
+     ar:'الـ Texture هي الملمس البصري للصورة: السطح الناعم، الخشن، المتموّج... لا يوجد تعريف رسمي لكن الجميع يفهمها. مفيدة جداً لتمييز الصور التي تشبه بعضها بالألوان لكن تختلف في الملمس (مثل قطعة قماش مقابل ورق). ثلاث طرق: GLCM (إحصائية)، Gabor (بنيوية)، Ondelettes (تردد).'},
+    {id:'c2x2',tag:'Texture',title:'GLCM — Matrice de Co-occurrence (Calcul détaillé)',wide:true,
+     fr:'La <strong>GLCM (Grey Level Co-occurrence Matrix)</strong> capture les relations spatiales entre pixels selon leur intensité.',
+     steps:[{n:'1',t:'Choisir les paramètres',c:'• <strong>Distance d</strong> : distance entre les deux pixels considérés (ex. d=1)<br>• <strong>Angle θ</strong> : direction de déplacement (0°=horizontal, 45°, 90°, 135°)<br>• <strong>Niveaux L</strong> : nombre de niveaux de gris (ex. L=4 → valeurs 0,1,2,3)'},{n:'2',t:'Construire la matrice P',c:'Pour chaque paire de pixels (i,j) selon (d,θ) : incrémenter P(niveau_i, niveau_j). Parcourir tous les pixels sauf les bords selon l\'angle choisi.'},{n:'3',t:'Normaliser la matrice',c:'P_norm(i,j) = P(i,j) / Somme_totale_de_tous_P(i,j)'},{n:'4',t:'Calculer les caractéristiques',c:'• <strong>Contraste</strong> = ΣΣ P(i,j)×(i−j)²<br>• <strong>Énergie</strong> = ΣΣ P(i,j)²<br>• <strong>Homogénéité</strong> = ΣΣ P(i,j)/(1+|i−j|)<br>• <strong>Corrélation</strong> = ΣΣ (i−μᵢ)(j−μⱼ)×P(i,j)/(σᵢ×σⱼ)'}],
+     ar:'GLCM تحسب كم مرة ظهر بيكسل بقيمة i بجانب بيكسل بقيمة j (حسب الاتجاه والمسافة المحددة). النتيجة: مصفوفة L×L. بعدها نحسب 4 خصائص: Contraste (كم الفرق بين البيكسلات المتجاورة) — Énergie (مدى الانتظام) — Homogénéité (مدى التشابه) — Corrélation (ارتباط البيكسلات ببعض). هذه الـ 4 أرقام تصف الملمس.'},
+    {id:'c2x3',tag:'Texture',title:'Filtres de Gabor',wide:false,
+     fr:'Les <strong>Filtres de Gabor</strong> capturent les motifs et structures directionnelles en analysant les fréquences spatiales et orientations locales (bords, textures anisotropes : empreintes, tissus).<br><br><span class="formula">g(x,y;λ,θ,ψ,σ,γ) = exp(−(x\'²+γ²y\'²)/2σ²) × exp(i(2πx\'/λ + ψ))</span><br>• <strong>λ</strong> : longueur d\'onde (fréquence)<br>• <strong>θ</strong> : orientation du filtre<br>• <strong>σ</strong> : taille de la fenêtre gaussienne<br>• <strong>γ</strong> : rapport d\'aspect<br>• x\' = x·cos(θ)+y·sin(θ), y\' = −x·sin(θ)+y·cos(θ)',
+     ar:'Filtres de Gabor تشبه كيفية عمل العين البشرية في اكتشاف الأنماط. تطبّق على الصورة من زوايا وترددات مختلفة. مثلاً: بصمات الأصابع عندها اتجاه معين → filter Gabor بالاتجاه الصحيح يكتشفها. النتيجة: مجموعة صور مفلترة تمثل الملمس من زوايا متعددة.'},
+    {id:'c2x4',tag:'Texture',title:'Transformée en Ondelettes Discrète (DWT)',wide:false,
+     fr:'La <strong>DWT</strong> applique 2 filtres (passe-bas L et passe-haut H) dans 4 combinaisons, produisant 4 sous-images de taille 4× plus petite :<br><br>• <strong>LL</strong> : approximation de l\'image (basses fréquences) — ressemble à l\'image originale<br>• <strong>LH</strong> : détails horizontaux (H vertical, L horizontal)<br>• <strong>HL</strong> : détails verticaux (L vertical, H horizontal)<br>• <strong>HH</strong> : détails diagonaux (hautes fréquences)<br><br>On peut <strong>renouveler l\'opération</strong> sur LL pour obtenir plusieurs niveaux de décomposition.',
+     ar:'DWT تقسم الصورة لـ 4 صور أصغر بـ 4 مرات: LL (الصورة المصغرة = تقريب) + LH (التفاصيل الأفقية) + HL (التفاصيل العمودية) + HH (التفاصيل القطرية). يمكن تكرار العملية على LL للحصول على مستويات أعمق. الفائدة: وصف الملمس على مستويات دقة مختلفة. يستخدم كثيراً في ضغط الصور (JPEG 2000).'},
+  ]},
+]},
+
+ch3:{label:'Chapitre III',sub:'Techniques d\'indexation multidimensionnelle d\'images',color:'ch3',sections:[
+  {title:'Introduction à l\'Indexation Physique',icon:'fa-solid fa-sitemap',cards:[
+    {id:'c3i1',tag:'Introduction',title:'Trois stratégies d\'indexation physique',wide:false,
+     fr:'L\'indexation physique organise les descripteurs dans des structures de données efficaces. Trois stratégies :<br><br>① <strong>Partitionnement des données</strong> : regrouper les images similaires (R-Tree et variantes).<br>② <strong>Partitionnement de l\'espace</strong> : diviser l\'espace de description (K-D-B-Tree, LSD-Tree, GridFile).<br>③ <strong>Hachage</strong> : transformer les descripteurs en codes courts (LSH, Spectral, Learning).<br><br>Principe général : pour une requête, sélectionner d\'abord les cellules pertinentes → chercher à l\'intérieur → réduit les calculs de distances.',
+     ar:'الفهرسة الفيزيائية تنظم الـ descriptors في هياكل بيانات ذكية تجعل البحث سريعاً. ثلاث استراتيجيات: الأولى تجميع الصور المتشابهة في مجموعات (R-Tree) — الثانية تقسيم مجال البحث لخلايا (K-D-B-Tree) — الثالثة تحويل كل صورة لكود قصير (Hachage). الهدف: بدل مقارنة الصورة بكل قاعدة البيانات → نقارنها فقط بالخلية المناسبة.'},
+  ]},
+  {title:'Partitionnement des Données — R-Tree',icon:'fa-solid fa-tree',cards:[
+    {id:'c3r1',tag:'R-Tree',title:'R-Tree — Structure et principe',wide:false,
+     fr:'Le <strong>R-Tree</strong> est une extension multidimensionnelle du B-Tree. Il stocke des <strong>Rectangles Englobants Minimaux (MBR)</strong> qui contiennent des objets spatiaux.<br><br><strong>Structure :</strong><br>• <strong>Feuilles</strong> : pointent vers les images individuelles<br>• <strong>Nœuds internes</strong> : contiennent un MBR englobant les nœuds enfants<br>• <strong>Racine</strong> : MBR englobant tous les MBR de l\'arbre<br><br><strong>Propriétés :</strong> arbre équilibré (toutes les branches ont la même longueur). MBR = (x_min, x_max, y_min, y_max).',
+     ar:'R-Tree هو امتداد للـ B-Tree للفضاء متعدد الأبعاد. بدل الأرقام → نخزن مستطيلات englobantes (MBR). كل MBR يحتوي مجموعة من الصور (أو MBR أصغر). الـ Feuilles تشير للصور الفعلية. الـ Nœuds internes تحتوي MBR يلفّ مجموعات. الجذر يلفّ كل شيء. مبدأ الاتزان: كل الأغصان بنفس الطول.'},
+    {id:'c3r2',tag:'R-Tree',title:'R-Tree — Recherche, Insertion, Suppression',wide:true,
+     fr:'<strong>Recherche :</strong> comparer la fenêtre de recherche S avec les MBR depuis la racine → suivre les pointeurs des MBR qui chevauchent S → atteindre les feuilles → vérifier les objets.<br><br><strong>Insertion d\'un objet Q :</strong>',
+     steps:[{n:'1',t:'Trouver la meilleure feuille',c:'Chercher le nœud feuille dont l\'agrandissement du MBR est minimal pour inclure Q.'},{n:'2',t:'Insérer Q dans la feuille',c:'Ajouter Q au nœud feuille trouvé.'},{n:'3',t:'Mettre à jour les MBR parents',c:'Remonter l\'arbre et mettre à jour les MBR de tous les nœuds ancêtres.'},{n:'4',t:'Gérer le débordement (Split)',c:'Si un nœud dépasse M entrées → diviser en 2 nœuds (Quadratic Split : minimiser la croissance des MBR, ou Linear Split : minimiser la distance spatiale). Propager récursivement jusqu\'à la racine si nécessaire.'}],
+     ar:'Recherche: on commence par la racine → on descend seulement dans les MBR qui chevauchent la requête → on arrive aux feuilles → on vérifie les objets. Insertion: on cherche la meilleure place → on ajoute → on met à jour les MBR parents → si débordement → on fait un Split (division). Suppression: on cherche l\'objet → on le supprime → si le nœud devient trop vide → on fusionne.'},
+    {id:'c3r3',tag:'R-Tree',title:'Stratégies de partitionnement des données',wide:false,
+     fr:'5 types de partitionnement des images :<br>1. <strong>Horizontal</strong> : sous-ensembles d\'images selon le type (ex : Radiographies, IRM, Scanner).<br>2. <strong>Vertical</strong> : répartition des informations associées (métadonnées / descripteurs / stockage).<br>3. <strong>Par caractéristiques visuelles</strong> : selon la couleur dominante, texture... → CBIR.<br>4. <strong>Géographique</strong> : selon les coordonnées (Amérique, Europe, Asie) → cartographie.<br>5. <strong>Temporel</strong> : selon la date d\'acquisition (images de 2024, 2025...) → requêtes temporelles.',
+     ar:'5 طرق لتقسيم قاعدة البيانات: بالنوع (Radiographie/IRM) — بالبيانات المرتبطة (metadata/descripteurs) — باللون الغالب (أزرق/أخضر) — بالموقع الجغرافي — بالتاريخ. كل تقسيم يسرّع نوعاً معيناً من البحث. مثلاً PACS في المستشفيات يقسم بالنوع والتخصص الطبي.'},
+  ]},
+  {title:'Partitionnement de l\'Espace — K-D-B-Tree',icon:'fa-solid fa-border-all',cards:[
+    {id:'c3k1',tag:'K-D-B-Tree',title:'K-D-B-Tree — Structure et principe',wide:false,
+     fr:'Le <strong>K-D-B-Tree</strong> combine le k-d Tree (division récursive) avec le B-Tree (plusieurs enfants) pour l\'indexation multidimensionnelle.<br><br>• <strong>Régions disjointes</strong> : aucun chevauchement entre les cellules (avantage sur R-Tree).<br>• <strong>Division cyclique</strong> : alternativement par X puis Y puis X...<br>• <strong>Division basée sur la priorité</strong> : selon la variance ou la fréquence d\'usage.<br>• Nœuds feuilles : stockent les points réels. Nœuds internes : hyperplans de séparation.',
+     ar:'K-D-B-Tree يقسم الفضاء بخطوط متعامدة. الميزة الكبرى: لا تداخل بين الخلايا (عكس R-Tree). التقسيم: مرة بمحور X، مرة بمحور Y، مرة بمحور X... يمكن استخدام الـ variance لاختيار المحور الأفضل. الـ Feuilles تحتوي البيانات الفعلية.'},
+    {id:'c3k2',tag:'K-D-B-Tree',title:'K-D-B-Tree — Insertion et Split',wide:true,
+     fr:'<strong>Insertion d\'un point P dans K-D-B-Tree :</strong>',
+     steps:[{n:'1',t:'Chercher le nœud feuille',c:'Descendre dans l\'arbre en comparant P avec les clés de séparation : si P.x < seuil → gauche, sinon → droite (alternance X/Y).'},{n:'2',t:'Insérer dans la feuille',c:'Si le nœud a de l\'espace (< M entrées) → ajouter directement ✅'},{n:'3',t:'Split si débordement (nœud plein)',c:'① Identifier l\'axe de split (cyclique ou priorité/variance).<br>② Choisir la valeur médiane sur cet axe.<br>③ Diviser les points : points à gauche/bas de la médiane → Feuille A, points à droite/haut → Feuille B.<br>④ Créer un nouveau nœud interne avec la médiane comme clé de séparation.'},{n:'4',t:'Propagation vers la racine',c:'Si le parent déborde après l\'ajout du nouveau pointeur → appliquer un split récursif jusqu\'à la racine.'}],
+     ar:'Insertion dans K-D-B-Tree: on descend jusqu\'à la feuille appropriée → si elle a de la place → on insère. Si elle est pleine → Split: on choisit l\'axe (X ou Y alternativement) → on trouve la valeur médiane → on divise les points en deux groupes → on crée un nouveau nœud interne. Si le parent déborde → Split récursif.'},
+  ]},
+  {title:'Hachage',icon:'fa-solid fa-hashtag',cards:[
+    {id:'c3h1',tag:'Hachage',title:'LSH — Locality-Sensitive Hashing',wide:false,
+     fr:'Le <strong>LSH</strong> transforme les descripteurs en codes de hachage courts. Des images similaires → même bucket (haute probabilité). Images différentes → buckets différents (faible probabilité).<br><br><span class="formula">∀x,y ∈ D, d(x,y) ≤ r₁ ⟹ Pr_{h∈H}[h(x)=h(y)] ≥ p₁</span><span class="formula">∀x,y ∈ D, d(x,y) > r₂ ⟹ Pr_{h∈H}[h(x)=h(y)] ≤ p₂</span><br>Pour améliorer la discrimination → concaténer k fonctions :<br><span class="formula">gⱼ(X) = (h₁,ⱼ(X), ..., hₖ,ⱼ(X))</span><br>⚠️ Nécessite plusieurs tables. Sensible au choix des fonctions.',
+     ar:'LSH هو طريقة ذكية للبحث السريع. الفكرة: بدل مقارنة كل صورة بكل قاعدة البيانات → نطبّق دوال hachage تضع الصور المتشابهة في نفس "الدرج" (bucket). للبحث: نحوّل الصورة لكودها → نفتح الدرج المقابل → نقارن فقط مع محتوياته. السرعة هائلة! لكن نحتاج عدة جداول للدقة.'},
+    {id:'c3h2',tag:'Hachage',title:'Hachage Spectral et par Apprentissage',wide:false,
+     fr:'<strong>Hachage Spectral :</strong> convertit l\'image dans un domaine fréquentiel (DFT, DCT, DWT) → sélectionne les composantes significatives (basses fréquences) → binarise en empreinte. ✅ Préserve la structure, adapté aux données complexes.<br><br><strong>Hachage par Apprentissage :</strong> utilise des modèles ML (ResNet, VGG16, ViT) pour apprendre des fonctions de hachage optimisées. Deux modes :<br>• <strong>Supervisé</strong> : paires images similaires/différentes (Kernel-Based Supervised Hashing).<br>• <strong>Non supervisé</strong> : sans annotations (Iterative Quantization, PCA Hashing).<br>Exemples deep hashing : DHN, HashNet, DSH.',
+     ar:'Hachage Spectral: يحوّل الصورة للمجال الترددي (Fourier/Ondelettes) → يأخذ أهم الترددات (المنخفضة) → يحوّلها لسلسلة ثنائية. أفضل من LSH في الحفاظ على البنية. Hachage par Apprentissage: نستخدم الشبكات العصبية (ResNet...) لتعلم أفضل دالة hachage تلقائياً من البيانات. النتيجة: أكواد أكثر دقة وأكثر صلة بالمحتوى الدلالي.'},
+  ]},
+]},
+
+ch4:{label:'Chapitre IV',sub:'Recherche d\'images et similarité',color:'ch4',sections:[
+  {title:'Introduction — Types de Recherche',icon:'fa-solid fa-magnifying-glass',cards:[
+    {id:'c4i1',tag:'Introduction',title:'Types de recherche d\'images',wide:false,
+     fr:'Trois approches de recherche d\'images :<br><br>① <strong>RI par mot-clés (texte)</strong> : texte pour retrouver les images → simple mais dépend des annotations.<br>② <strong>RI par contenu symbolique (CBIR)</strong> : similarité visuelle sur descripteurs de bas niveau (couleur, texture, forme) → automatique mais souffre du fossé sémantique.<br>③ <strong>RI par contenu sémantique</strong> : interprétation sémantique du contenu (Deep Learning, CNN multimodal) → haute pertinence mais complexe.',
+     ar:'ثلاث طرق للبحث: بالنص (كلمات مفتاحية، سهل لكن يعتمد على التصنيف اليدوي) — بالمحتوى المرئي CBIR (يقارن الألوان والأشكال تلقائياً لكن لا يفهم المعنى) — بالمحتوى الدلالي (الـ Deep Learning يفهم الصورة كيف الإنسان). كل طريقة لها مكانها المناسب.'},
+    {id:'c4i2',tag:'Requête',title:'Types de requêtes',wide:false,
+     fr:'Trois types de requêtes dans un SRIM :<br><br>① <strong>Requête textuelle</strong> : mots-clés → le système extrait les mots depuis les métadonnées. ⚠️ Problème : ambiguïté (Avocat = fruit ou profession).<br>② <strong>Requête par image (CBIR)</strong> : l\'utilisateur fournit une image → le système retrouve les images visuellement similaires.<br>③ <strong>Requête par esquisse (sketch)</strong> : l\'utilisateur dessine → le système cherche des images correspondantes.',
+     ar:'ثلاث طرق لطرح الاستعلام: بالنص (كلمة أو جملة) — بالصورة (تعطي صورة مثال والنظام يبحث عن ما يشبهها) — برسم (ترسم شكلاً تقريبياً والنظام يبحث). الأصعب هو requête par image لأنه يتطلب مقارنة مرئية دقيقة. الـ fossé sémantique هو الفجوة بين ما تشبه الصورة بصرياً وما تعنيه فعلاً.'},
+    {id:'c4i3',tag:'Requête',title:'Requête sémantique et Ontologie',wide:false,
+     fr:'La <strong>requête sémantique</strong> utilise une ontologie pour structurer les concepts. Composantes :<br>① Concepts ② Relations ③ Fonctions ④ Axiomes ⑤ Instances<br><br>Exemple : image d\'un jardin annotée → [garden:85%, flower:32%, plants:10%, sea:0%].<br><br>Langages : SHOE → XML → RDF → <strong>OWL</strong> (le plus complet, web sémantique).<br><br>⚠️ Inutilisable sans annotations. Subjectivité des annotations (même image → mots différents selon annotateur).',
+     ar:'الاستعلام الدلالي يستخدم الأنطولوجيا لفهم المعنى. الصورة تُحلَّل → تُعطى تسميات مفاهيمية بنسب: "garden: 85%, flower: 32%...". الـ OWL هو أقوى لغة لوصف الأنطولوجيا على الويب الدلالي. المشكلة: يجب تصنيف الصور أولاً وهذا عمل شاق وذاتي.'},
+    {id:'c4i4',tag:'Fossé sémantique',title:'Fossé sémantique',wide:false,
+     fr:'Le <strong>fossé sémantique</strong> est la différence entre :<br>• Les <strong>données numériques</strong> extraites des images (pixels, vecteurs de couleur...)<br>• Le <strong>contenu sémantique</strong> perçu par un humain<br><br>Exemple : une image de la mer et une image du ciel ont des histogrammes de couleur similaires (beaucoup de bleu), mais des significations totalement différentes.<br><br>→ C\'est le défi principal de la CBIR. Le Deep Learning réduit ce fossé mais ne l\'élimine pas complètement.',
+     ar:'الـ fossé sémantique هو الفجوة الأساسية في CBIR: صورة المحيط وصورة السماء متشابهتان في الألوان (أزرق كثير) لكنهما مختلفتان تماماً في المعنى! النظام يرى الأرقام — الإنسان يرى المعنى. هذا هو التحدي الأكبر. الـ Deep Learning يحاول سد هذه الفجوة بتعليم النظام "الفهم".'},
+  ]},
+  {title:'Mesures de Similarité — Distances',icon:'fa-solid fa-ruler',cards:[
+    {id:'c4s1',tag:'Distances',title:'Distances classiques — Formules',wide:false,
+     fr:'Une mesure est une <strong>distance (métrique)</strong> si elle satisfait : Positivité, Identité (D(x,x)=0), Symétrie, Inégalité triangulaire.<br><br><span class="formula">L1 (Manhattan) : d(X,Y) = Σᵢ |xᵢ−yᵢ|</span><span class="formula">L2 (Euclidienne) : d(X,Y) = √Σᵢ(xᵢ−yᵢ)²</span><span class="formula">Lq (Minkowski) : d(X,Y) = ᑫ√Σᵢ|xᵢ−yᵢ|^q</span><span class="formula">Mahalanobis : D(X,μ) = √(X−μ)ᵀ Σ⁻¹ (X−μ)</span><br>L1 : simple, rapide. L2 : la plus utilisée. Mahalanobis : tient compte des corrélations entre dimensions.',
+     ar:'L1 (Manhattan): somme des différences absolues — comme un taxi qui ne peut aller qu\'en ligne droite. L2 (Euclidienne): la distance "à vol d\'oiseau", la plus courante. Minkowski: généralisée. Mahalanobis: tient compte de la corrélation entre les dimensions, plus robuste. Pour les images: L2 est la plus utilisée pour comparer les descripteurs.'},
+  ]},
+  {title:'Mesures de Similarité — Non-distances',icon:'fa-solid fa-chart-bar',cards:[
+    {id:'c4n1',tag:'Non-distances',title:'Similarité Cosinus et Intersection d\'histogrammes',wide:false,
+     fr:'Ces mesures ne satisfont pas toutes les propriétés d\'une distance.<br><br><span class="formula">Sim_cosinus(v₁,v₂) = cos(θ) = (v₁·v₂) / (|v₁|×|v₂|)</span>→ Mesure l\'angle entre les vecteurs. Valeur entre −1 et 1. Proche de 1 = très similaires.<br><br><span class="formula">I(H,G) = Σᵢ min(Hᵢ,Gᵢ) / min(|H|,|G|)</span>→ Mesure le recouvrement entre deux histogrammes H et G. Valeur entre 0 et 1.',
+     ar:'Similarité Cosinus: mesure l\'angle entre deux vecteurs. Si l\'angle est petit → vecteurs similaires → valeur proche de 1. Utile quand les magnitudes diffèrent mais les directions sont similaires. Intersection d\'histogrammes: mesure combien les deux histogrammes se "recouvrent". Si les deux images ont les mêmes couleurs → intersection grande.'},
+    {id:'c4n2',tag:'Non-distances',title:'Réseaux Siamois — Similarité apprise',wide:false,
+     fr:'Les <strong>Réseaux Siamois</strong> apprennent une fonction de similarité à partir de paires d\'images.<br><br>Architecture : 2 sous-réseaux identiques (poids partagés) → chacun encode une image → comparaison des vecteurs de sortie.<br><br><span class="formula">L(v₁,v₂) = ½(1−α)d(v₁,v₂)² + ½α·max(0, m−d(v₁,v₂))²</span><br>• α=1 si images similaires, α=0 si différentes<br>• m = marge (seuil de séparation)<br>→ Images similaires : on <strong>minimise</strong> la distance. Images différentes : on la <strong>maximise jusqu\'à m</strong>.',
+     ar:'Réseaux Siamois: deux copies du même réseau → une copie traite chaque image → on compare les sorties. Entraîné avec des paires (similaire/différent). La fonction de perte "Contrastive Loss" rapproche les paires similaires et éloigne les paires différentes. Très utilisé en reconnaissance faciale et recherche d\'images similaires.'},
+    {id:'c4n3',tag:'Non-distances',title:'Réseaux à Triplets — Triplet Loss',wide:false,
+     fr:'Les <strong>Réseaux à Triplets</strong> utilisent 3 images simultanément :<br>• <strong>Ancre (A)</strong> : image de référence<br>• <strong>Positive (P)</strong> : image similaire à A (même classe)<br>• <strong>Négative (N)</strong> : image différente de A<br><br><span class="formula">L(A,P,N) = max(d(A,P) − d(A,N) + m, 0)</span><br>• L\'objectif : d(A,P) < d(A,N) − m<br>• On <strong>rapproche</strong> A de P et on <strong>éloigne</strong> A de N d\'au moins une marge m.',
+     ar:'Triplet Networks: au lieu de deux images → trois. L\'Ancre est l\'image de référence. La Positive est similaire. La Négative est différente. La Triplet Loss force: distance(A,P) < distance(A,N) − m. Autrement dit: l\'image positive doit toujours être plus proche de l\'ancre que la négative d\'au moins une marge m. Plus robuste que le réseau siamois!'},
+    {id:'c4n4',tag:'Non-distances',title:'Apprentissage auto-supervisé — SimCLR et Auto-encodeurs',wide:false,
+     fr:'<strong>Auto-encodeurs (AE, VAE)</strong> : apprennent une représentation latente compressée. Images similaires → vecteurs latents proches.<br><span class="formula">sim(x₁,x₂) = cosine_similarity(Encoder(x₁), Encoder(x₂))</span><br><br><strong>SimCLR (Contrastive Self-Supervised)</strong> : apprend sans labels en contrastant des augmentations de la même image (vues positives) contre d\'autres images (vues négatives).<br><span class="formula">L(i,j) = −log [exp(sim(zᵢ,zⱼ)/τ) / Σ_{k≠i} exp(sim(zᵢ,zₖ)/τ)]</span><br>• τ = température (scaling). • sim = similarité cosinus.',
+     ar:'Auto-encodeurs: le réseau apprend à compresser puis reconstruire l\'image → les vecteurs latents capturent l\'essentiel. Images similaires → vecteurs latents proches. SimCLR: sans étiquettes! On prend une image → on crée deux versions augmentées (rotation, recadrage...) → on entraîne le réseau à les reconnaître comme similaires → il apprend des représentations utiles naturellement. Révolutionnaire pour l\'ère des big data!'},
+  ]},
+]},
+
+ex:{label:'Exercices',sub:'Exercices corrigés — Appliquer toutes les notions du cours',color:'ex',sections:[
+  {title:'Exercice 1 — Métriques de pertinence',icon:'fa-solid fa-star',cards:[
+    {id:'ex1',tag:'Exercice',title:'Calculer Rappel, Précision, F1 d\'un SRIM',wide:true,isEx:true,
+     question:'Un SRIM interroge une base de données de <strong>50 images</strong>. Parmi elles, <strong>10 images sont réellement pertinentes</strong> (selon des experts). Le système retourne <strong>8 images</strong>, dont <strong>6 sont pertinentes</strong> et <strong>2 non pertinentes</strong>.<br><br>Calculer : Rappel, Précision, F1, et identifier VP, VN, FP, FN.',
+     solution:[
+       {h:'Identifier les valeurs',c:'<strong>Total BD</strong> = 50 images<br><strong>Pertinentes réelles (Pert)</strong> = 10<br><strong>Non pertinentes réelles</strong> = 40<br><strong>Résultats retournés (Res)</strong> = 8<br><strong>Résultats pertinents retournés (ResPert)</strong> = 6<br><strong>Résultats non pertinents retournés</strong> = 2'},
+       {h:'Matrice de confusion',c:'<span class="sol-matrix">• VP (Vrais Positifs)  = ResPert = 6  ✅\n• FP (Faux Positifs)   = Res − ResPert = 8−6 = 2  ⚠️\n• FN (Faux Négatifs)   = Pert − ResPert = 10−6 = 4  🚫\n• VN (Vrais Négatifs)  = (Total − Pert) − FP = 40−2 = 38  ✅</span>'},
+       {h:'Calculer le Rappel',c:'<span class="formula">Rappel = ResPert / Pert = 6 / 10 = 0,60</span>Interprétation : le système retrouve <strong>60%</strong> des images pertinentes existantes.'},
+       {h:'Calculer la Précision',c:'<span class="formula">Précision = ResPert / Res = 6 / 8 = 0,75</span>Interprétation : <strong>75%</strong> des résultats retournés sont réellement pertinents.'},
+       {h:'Calculer F1',c:'<span class="formula">F1 = 2 × (Rappel × Précision) / (Rappel + Précision)</span><span class="formula">F1 = 2 × (0,60 × 0,75) / (0,60 + 0,75) = 2 × 0,45 / 1,35 = 0,667</span>'},
+       {h:'Réponse finale',c:'<span class="answer-badge"><i class="fa-solid fa-check"></i> VP=6, FP=2, FN=4, VN=38 | Rappel=0,60 | Précision=0,75 | F1=0,667</span>'},
+     ],ar:'Exercice sur les métriques: 50 images, 10 pertinentes, système retourne 8 dont 6 pertinentes. VP=6, FP=2, FN=4, VN=38. Rappel=6/10=0.60, Précision=6/8=0.75, F1=0.667.'},
+  ]},
+  {title:'Exercice 2 — Moments statistiques',icon:'fa-solid fa-calculator',cards:[
+    {id:'ex2',tag:'Exercice',title:'Calculer Moyenne, Variance et Skewness d\'une image',wide:true,isEx:true,
+     question:'Soit une image 5×5 en niveaux de gris :<br><br><span class="sol-matrix">120  130  125  140  135\n110  115  120  125  130\n100  105  110  115  120\n 90   95  100  105  110\n 80   85   90   95  100</span><br>Calculer la <strong>Moyenne (μ)</strong>, la <strong>Variance (σ²)</strong> et le <strong>Skewness</strong>.',
+     solution:[
+       {h:'Étape 1 : Calculer la Moyenne',c:'Additionner toutes les valeurs (25 pixels) :<br><span class="formula">Somme = 120+130+125+140+135+110+115+120+125+130+100+105+110+115+120+90+95+100+105+110+80+85+90+95+100 = 2750</span><span class="formula">μ = 2750 / 25 = 110</span>'},
+       {h:'Étape 2 : Calculer la Variance',c:'Pour chaque pixel, calculer (valeur − 110)² :<br><span class="sol-matrix">(120−110)²=100  (130−110)²=400  (125−110)²=225  (140−110)²=900  (135−110)²=625\n(110−110)²=0    (115−110)²=25   (120−110)²=100  (125−110)²=225  (130−110)²=400\n(100−110)²=100  (105−110)²=25   (110−110)²=0    (115−110)²=25   (120−110)²=100\n(90−110)²=400   (95−110)²=225   (100−110)²=100  (105−110)²=25   (110−110)²=0\n(80−110)²=900   (85−110)²=625   (90−110)²=400   (95−110)²=225   (100−110)²=100</span><span class="formula">Σ(xᵢ−μ)² = 100+400+225+900+625+0+25+100+225+400+100+25+0+25+100+400+225+100+25+0+900+625+400+225+100 = 6250</span><span class="formula">σ² = 6250 / 25 = 250 &nbsp;→&nbsp; σ = √250 ≈ 15,81</span>'},
+       {h:'Étape 3 : Calculer le Skewness',c:'Pour chaque pixel, calculer [(valeur−110)/15.81]³ puis sommer et diviser par 25.<br>Observation : la distribution est <strong>parfaitement symétrique</strong> (valeurs centrées sur 110, disposées régulièrement).<br><span class="formula">Pour chaque valeur positive (110+k) il existe une valeur négative (110−k) → les termes s\'annulent.</span><span class="formula">Skewness = 0,00</span>'},
+       {h:'Réponse finale',c:'<span class="answer-badge"><i class="fa-solid fa-check"></i> μ = 110,00 | σ² = 250,00 | σ = 15,81 | Skewness = 0,00</span>'},
+     ],ar:'Calcul des moments: moyenne = somme totale/25 = 2750/25 = 110. Variance = moyenne des (valeur-110)² = 6250/25 = 250. Skewness = 0 car distribution symétrique.'},
+  ]},
+  {title:'Exercice 3 — GLCM',icon:'fa-solid fa-table-cells',cards:[
+    {id:'ex3',tag:'Exercice',title:'Calculer la GLCM, Contraste et Énergie',wide:true,isEx:true,
+     question:'Soit une image 4×4 en niveaux de gris (valeurs 0 à 3) :<br><br><span class="sol-matrix">0  0  1  1\n0  0  1  1\n0  2  2  2\n2  2  3  3</span><br>Paramètres : d=1, θ=0° (déplacement horizontal). Calculer la GLCM P, normaliser, puis calculer le <strong>Contraste</strong> et l\'<strong>Énergie</strong>.',
+     solution:[
+       {h:'Étape 1 : Parcourir les paires horizontales',c:'Pour chaque pixel (i,j) et son voisin (i,j+1), incrémenter P[niveau_i][niveau_j] :<br><span class="sol-matrix">Ligne 0: (0→0) (0→1) (1→1) → P[0,0]++ P[0,1]++ P[1,1]++\nLigne 1: (0→0) (0→1) (1→1) → P[0,0]++ P[0,1]++ P[1,1]++\nLigne 2: (0→2) (2→2) (2→2) → P[0,2]++ P[2,2]++ P[2,2]++\nLigne 3: (2→2) (2→3) (3→3) → P[2,2]++ P[2,3]++ P[3,3]++</span>'},
+       {h:'Étape 2 : Matrice P brute',c:'<span class="sol-matrix">    j=0  j=1  j=2  j=3\ni=0 [ 2    2    1    0 ]\ni=1 [ 0    2    0    0 ]\ni=2 [ 0    0    3    1 ]\ni=3 [ 0    0    0    1 ]</span><br>Somme totale = 2+2+1+2+3+1+1 = <strong>12</strong>'},
+       {h:'Étape 3 : Normaliser P_norm = P/12',c:'<span class="sol-matrix">    j=0    j=1    j=2    j=3\ni=0 [2/12  2/12  1/12   0  ]\ni=1 [ 0    2/12   0     0  ]\ni=2 [ 0     0    3/12  1/12]\ni=3 [ 0     0     0    1/12]</span>'},
+       {h:'Étape 4 : Calculer le Contraste',c:'<span class="formula">Contraste = ΣΣ P_norm(i,j) × (i−j)²</span>Termes non nuls :<br><span class="sol-matrix">P(0,0)×(0−0)² = 2/12 × 0 = 0\nP(0,1)×(0−1)² = 2/12 × 1 = 2/12\nP(0,2)×(0−2)² = 1/12 × 4 = 4/12\nP(1,1)×(1−1)² = 2/12 × 0 = 0\nP(2,2)×(2−2)² = 3/12 × 0 = 0\nP(2,3)×(2−3)² = 1/12 × 1 = 1/12\nP(3,3)×(3−3)² = 1/12 × 0 = 0</span><span class="formula">Contraste = 0 + 2/12 + 4/12 + 0 + 0 + 1/12 + 0 = 7/12 ≈ 0,583</span>'},
+       {h:'Étape 5 : Calculer l\'Énergie',c:'<span class="formula">Énergie = ΣΣ P_norm(i,j)²</span><span class="sol-matrix">(2/12)²+(2/12)²+(1/12)²+(2/12)²+(3/12)²+(1/12)²+(1/12)²\n= 4+4+1+4+9+1+1 / 144 = 24/144 ≈ 0,167</span>'},
+       {h:'Réponse finale',c:'<span class="answer-badge"><i class="fa-solid fa-check"></i> Contraste = 7/12 ≈ 0,583 | Énergie = 24/144 ≈ 0,167</span>'},
+     ],ar:'GLCM: on compte les paires horizontales → matrice brute → normaliser par 12 → Contraste = 7/12 ≈ 0,583 (faible contraste, texture assez homogène) → Énergie = 24/144 ≈ 0,167.'},
+  ]},
+  {title:'Exercice 4 — Distances',icon:'fa-solid fa-ruler-combined',cards:[
+    {id:'ex4',tag:'Exercice',title:'Calculer L1, L2 et Similarité Cosinus',wide:true,isEx:true,
+     question:'Soient deux descripteurs d\'images (histogrammes de couleur à 4 dimensions) :<br><br><strong>Image A :</strong> v₁ = [2, 5, 3, 1]<br><strong>Image B :</strong> v₂ = [4, 2, 6, 3]<br><br>Calculer :<br>① Distance L1 (Manhattan)<br>② Distance L2 (Euclidienne)<br>③ Similarité Cosinus<br>④ Quelle image est la plus "similaire" à une image C = [3, 4, 4, 2] ?',
+     solution:[
+       {h:'① Distance L1 (Manhattan)',c:'<span class="formula">L1(v₁,v₂) = Σ|vᵢ − wᵢ| = |2−4|+|5−2|+|3−6|+|1−3|</span><span class="formula">= 2 + 3 + 3 + 2 = 10</span>'},
+       {h:'② Distance L2 (Euclidienne)',c:'<span class="formula">L2(v₁,v₂) = √Σ(vᵢ−wᵢ)² = √[(2−4)²+(5−2)²+(3−6)²+(1−3)²]</span><span class="formula">= √[4+9+9+4] = √26 ≈ 5,10</span>'},
+       {h:'③ Similarité Cosinus',c:'Produit scalaire v₁·v₂ = (2×4)+(5×2)+(3×6)+(1×3) = 8+10+18+3 = 39<br><span class="formula">|v₁| = √(4+25+9+1) = √39 ≈ 6,24</span><span class="formula">|v₂| = √(16+4+36+9) = √65 ≈ 8,06</span><span class="formula">Sim_cos = 39 / (6,24 × 8,06) = 39 / 50,29 ≈ 0,776</span>'},
+       {h:'④ Image C = [3,4,4,2] — Comparaison',c:'L2(C, v₁) = √[(3−2)²+(4−5)²+(4−3)²+(2−1)²] = √[1+1+1+1] = √4 = 2,00<br>L2(C, v₂) = √[(3−4)²+(4−2)²+(4−6)²+(2−3)²] = √[1+4+4+1] = √10 ≈ 3,16'},
+       {h:'Réponse finale',c:'<span class="answer-badge"><i class="fa-solid fa-check"></i> L1=10 | L2≈5,10 | Sim_Cosinus≈0,776 | Image C est plus similaire à A (L2=2,00 < 3,16)</span>'},
+     ],ar:'Distances: L1 = somme des différences absolues = 10. L2 = racine carrée de la somme des carrés des différences ≈ 5,10. Cosinus = produit scalaire divisé par le produit des normes ≈ 0,776. Image C est plus proche de A (distance L2 = 2,00).'},
+  ]},
+  {title:'Exercice 5 — HOG Simplifié',icon:'fa-solid fa-vector-square',cards:[
+    {id:'ex5',tag:'Exercice',title:'Calculer les gradients Gx, Gy, Magnitude et Orientation',wide:true,isEx:true,
+     question:'Soit une image 5×5 :<br><span class="sol-matrix">10  50  80  90  100\n20  60  90  100 110\n30  70  100 110 120\n40  80  110 120 130\n50  90  120 130 140</span><br>Calculer pour le pixel central (2,2) :<br>① Gx en utilisant le filtre Sobel<br>② Gy en utilisant le filtre Sobel<br>③ La Magnitude M(2,2)<br>④ L\'Orientation θ(2,2)',
+     solution:[
+       {h:'① Calculer Gx (filtre horizontal)',c:'Filtre Sobel Gx = [−1,0,+1; −2,0,+2; −1,0,+1]<br>On extrait le voisinage 3×3 autour de (2,2) :<br><span class="sol-matrix">  50   80   90\n  60   90  100\n  70  100  110</span><br><span class="formula">Gx = (−1×50 + 0×80 + 1×90) + (−2×60 + 0×90 + 2×100) + (−1×70 + 0×100 + 1×110)</span><span class="formula">Gx = (−50+90) + (−120+200) + (−70+110) = 40 + 80 + 40 = 160</span>'},
+       {h:'② Calculer Gy (filtre vertical)',c:'Filtre Sobel Gy = [−1,−2,−1; 0,0,0; +1,+2,+1]<br><span class="formula">Gy = (−1×50 − 2×80 − 1×90) + (0×60 + 0×90 + 0×100) + (1×70 + 2×100 + 1×110)</span><span class="formula">Gy = (−50−160−90) + 0 + (70+200+110) = −300 + 380 = 80</span>'},
+       {h:'③ Calculer la Magnitude',c:'<span class="formula">M(2,2) = √(Gx² + Gy²) = √(160² + 80²) = √(25600 + 6400) = √32000 ≈ 178,9</span>'},
+       {h:'④ Calculer l\'Orientation',c:'<span class="formula">θ(2,2) = arctan(Gy/Gx) = arctan(80/160) = arctan(0,5) ≈ 26,6°</span><br>→ Bin HOG : 26,6° se trouve dans le bin 1 (20°–40°)'},
+       {h:'Réponse finale',c:'<span class="answer-badge"><i class="fa-solid fa-check"></i> Gx=160 | Gy=80 | Magnitude≈178,9 | Orientation≈26,6° (Bin 1 du HOG)</span>'},
+     ],ar:'HOG: Gx = filtrer horizontalement avec Sobel = 160. Gy = filtrer verticalement = 80. Magnitude = √(160²+80²) ≈ 178,9. Orientation = arctan(80/160) ≈ 26,6° → dans le bin 1 de l\'histogramme HOG.'},
+  ]},
+  {title:'Exercice 6 — Triplet Loss',icon:'fa-solid fa-network-wired',cards:[
+    {id:'ex6',tag:'Exercice',title:'Calculer la Triplet Loss',wide:true,isEx:true,
+     question:'Soient trois descripteurs d\'images (après passage dans un réseau de neurones) :<br><br><strong>Ancre A :</strong> [1,0]&nbsp;&nbsp;&nbsp;<strong>Positive P :</strong> [0.9, 0.1]&nbsp;&nbsp;&nbsp;<strong>Négative N :</strong> [−0.5, 0.8]<br><br>Avec une marge <strong>m = 0,5</strong>, calculer :<br>① d(A,P) — distance Euclidienne<br>② d(A,N) — distance Euclidienne<br>③ La Triplet Loss L(A,P,N)<br>④ Le réseau est-il bien entraîné ?',
+     solution:[
+       {h:'① d(A,P) — Ancre vers Positive',c:'<span class="formula">d(A,P) = √[(1−0.9)²+(0−0.1)²] = √[0.01+0.01] = √0.02 ≈ 0,141</span>'},
+       {h:'② d(A,N) — Ancre vers Négative',c:'<span class="formula">d(A,N) = √[(1−(−0.5))²+(0−0.8)²] = √[(1.5)²+(0.8)²] = √[2.25+0.64] = √2.89 ≈ 1,700</span>'},
+       {h:'③ Calculer la Triplet Loss',c:'<span class="formula">L(A,P,N) = max(d(A,P) − d(A,N) + m, 0)</span><span class="formula">= max(0,141 − 1,700 + 0,5, 0)</span><span class="formula">= max(−1,059, 0) = 0</span>'},
+       {h:'④ Interprétation',c:'L = 0 → la contrainte est satisfaite :<br>d(A,P) = 0,141 ≪ d(A,N) = 1,700 (différence = 1,559 > marge 0,5).<br>→ Le réseau <strong>est bien entraîné</strong> pour ce triplet : la Positive est beaucoup plus proche de l\'Ancre que la Négative.'},
+       {h:'Réponse finale',c:'<span class="answer-badge"><i class="fa-solid fa-check"></i> d(A,P)≈0,141 | d(A,N)≈1,700 | Triplet Loss = 0 | Réseau bien entraîné ✅</span>'},
+     ],ar:'Triplet Loss: d(A,P)≈0,141 (ancre et positive très proches) — d(A,N)≈1,700 (ancre et négative très éloignées). Loss = max(0.141−1.700+0.5, 0) = max(−1.059, 0) = 0. Loss=0 signifie que la contrainte est déjà satisfaite → le réseau est bien entraîné pour ce triplet.'},
+  ]},
+]},
+};
+
+/* ─────────────── RENDER ─────────────── */
+let activeCh = 'all';
+function render() {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  let total = 0;
+  const keys = activeCh==='all' ? ['ch1','ch2','ch3','ch4','ex'] : [activeCh];
+
+  keys.forEach(key => {
+    const ch = DATA[key];
+    const block = document.createElement('div');
+    block.className = `ch-block ${key==='ex'?'ex-block':key}`;
+    block.dataset.chapter = key;
+
+    block.innerHTML = `<div class="ch-header">
+      <span class="ch-pill">${ch.label}</span>
+      <div class="ch-header-text"><h2>${ch.label} — ${ch.sub.split('—')[0].trim()}</h2><p>${ch.sub}</p></div>
+    </div>`;
+
+    ch.sections.forEach(sec => {
+      const secDiv = document.createElement('div');
+      secDiv.dataset.secwrap = 1;
+      secDiv.innerHTML = `<div class="sec-div" data-secdiv><div class="sec-icon"><i class="${sec.icon}"></i></div><span class="sec-label">${sec.title}</span><div class="sec-line"></div></div>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      grid.dataset.grid = 1;
+
+      sec.cards.forEach(card => {
+        if (card.wide) grid.classList.add('grid-wide'), grid.classList.remove('grid');
+        const el = document.createElement('div');
+        const cardClass = key==='ex' ? 'ex-card' : `${key}-card`;
+        el.className = `card ${cardClass}`;
+        el.dataset.search = (card.tag+' '+card.title+' '+card.fr+' '+(card.ar||'')).replace(/<[^>]+>/g,'').toLowerCase();
+        el.dataset.chapter = key;
+
+        let bodyHTML = '';
+
+        if (card.isEx) {
+          // Exercise card layout
+          bodyHTML += `<div class="ex-question"><div class="ex-q-label">Énoncé</div><div class="ex-q-text">${card.question}</div></div>`;
+          bodyHTML += `<div class="ex-solution"><div class="solution-toggle" onclick="toggleSol(this)"><i class="fa-solid fa-lightbulb"></i><span>Voir la solution corrigée</span><i class="fa-solid fa-chevron-down s-chev"></i></div><div class="solution-body">`;
+          card.solution.forEach(s => {
+            bodyHTML += `<div class="sol-step"><div class="sol-step-head">▶ ${s.h}</div><div class="sol-content">${s.c}</div></div>`;
+          });
+          bodyHTML += `</div></div>`;
+        } else {
+          // Regular card layout
+          if (card.fr) {
+            bodyHTML += `<div class="def-fr-wrap"><div class="blk-label">Définition</div><div class="def-fr">${card.fr}</div></div>`;
+          }
+          if (card.steps) {
+            bodyHTML += `<div class="steps-wrap"><div class="steps-label">Étapes détaillées</div><div class="step-list">`;
+            card.steps.forEach(s => {
+              bodyHTML += `<div class="step-item"><div class="step-num">${s.n}</div><div class="step-text"><strong>${s.t}</strong><br>${s.c}</div></div>`;
+            });
+            bodyHTML += `</div></div>`;
+          }
+          if (card.table) {
+            bodyHTML += `<div class="table-wrap"><table class="tbl"><thead><tr>${card.table.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+            card.table.rows.forEach(r => { bodyHTML += `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`; });
+            bodyHTML += `</tbody></table></div>`;
+          }
+        }
+
+        if (card.ar) {
+          bodyHTML += `<div class="def-ar-wrap"><div class="blk-label blk-label-ar"><span class="ar-pip"></span>بالعربي — فهمها صح</div><div class="def-ar">${card.ar}</div></div>`;
+        }
+
+        el.innerHTML = `<div class="card-head">
+          <div class="card-ico"><i class="${sec.icon}"></i></div>
+          <div class="card-meta"><div class="card-tag">${card.tag}</div><div class="card-title">${card.title}</div></div>
+          <div class="card-chev"><i class="fa-solid fa-chevron-down"></i></div>
+        </div><div class="card-body">${bodyHTML}</div>`;
+
+        el.querySelector('.card-head').addEventListener('click', () => el.classList.toggle('open'));
+        grid.appendChild(el);
+        total++;
+      });
+
+      secDiv.appendChild(grid);
+      block.appendChild(secDiv);
+    });
+
+    main.appendChild(block);
+  });
+
+  document.getElementById('total-count').textContent = total;
+  applyFilter();
+}
+
+function toggleSol(btn) {
+  btn.classList.toggle('open');
+}
+
+function applyFilter() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  let vis = 0;
+  document.querySelectorAll('.card').forEach(c => {
+    const show = !q || c.dataset.search.includes(q);
+    c.classList.toggle('hidden', !show);
+    if (show) vis++;
+  });
+  document.querySelectorAll('[data-grid]').forEach(g => {
+    const any = [...g.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
+    g.style.display = any ? '' : 'none';
+    if (g.previousElementSibling) g.previousElementSibling.style.display = any ? '' : 'none';
+  });
+  document.querySelectorAll('.ch-block').forEach(b => {
+    const any = [...b.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
+    b.style.display = any ? '' : 'none';
+  });
+  document.getElementById('vis-count').textContent = vis;
+  let empty = document.getElementById('empty-state');
+  if (vis === 0) {
+    if (!empty) { empty=document.createElement('div'); empty.id='empty-state'; empty.className='empty'; empty.innerHTML='<i class="fa-regular fa-face-sad-tear"></i><p>Aucune fiche trouvée.</p>'; document.getElementById('main').appendChild(empty); }
+    empty.style.display='';
+  } else if (empty) empty.style.display='none';
+}
+
+function switchCh(ch, btn) {
+  activeCh = ch;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+render();
+</script>
+</body>
+</html>

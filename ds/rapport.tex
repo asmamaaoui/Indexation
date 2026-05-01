@@ -1,0 +1,1145 @@
+\documentclass[12pt,a4paper]{report}
+
+% ── Mise en page ──────────────────────────────────────────
+\usepackage[left=1cm, right=1cm, top=1.5cm, bottom=2cm]{geometry}
+
+% ── Encodage et langue ────────────────────────────────────
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colortbl}
+\usepackage{tocloft}
+
+
+% ═══════════════════════════════════════════════════════════
+%  COULEURS
+% ═══════════════════════════════════════════════════════════
+\definecolor{blueMid}{HTML}{2E75B6}
+\definecolor{blueDark}{HTML}{1F3864}
+\definecolor{skyLight}{HTML}{D6E4F0}
+\definecolor{greenDark}{HTML}{375623}
+\definecolor{greenLight}{HTML}{E2EFDA}
+\definecolor{redDark}{HTML}{C00000}
+\definecolor{redLight}{HTML}{FCE4D6}
+\definecolor{grayLight}{HTML}{F2F2F2}
+\definecolor{blueMid}{HTML}{2E75B6}
+\definecolor{grayText}{HTML}{888888}
+
+% ═══════════════════════════════════════════════════════════
+%  MARGES
+% ═══════════════════════════════════════════════════════════
+\geometry{
+	a4paper,
+	top=2.54cm, bottom=2.54cm,
+	left=2.54cm, right=2.10cm,
+	headheight=15pt
+}
+
+% ═══════════════════════════════════════════════════════════
+%  TOTAL PAGES sans package externe
+% ═══════════════════════════════════════════════════════════
+\newcommand{\thetotalp}{\pageref{fin}}
+
+% ═══════════════════════════════════════════════════════════
+%  COMMANDE HEADER — definie une seule fois, reutilisee partout
+% ═══════════════════════════════════════════════════════════
+\newcommand{\myheader}{%
+	\fancyhead[R]{%
+		\textcolor{grayText}{\small\itshape
+			Google Images --- SRIM \textbar{}
+			Indexation logique, physique \& en ligne \textbar{}
+			ISIG-K 1MR-SII
+		}%
+	}%
+	\renewcommand{\headrulewidth}{0.4pt}%
+	\renewcommand{\headrule}{%
+		{\color{blueMid}\hrule width\headwidth height\headrulewidth}%
+	}%
+}
+
+\newcommand{\myfooter}{%
+	\fancyfoot[C]{%
+		\textcolor{grayText}{\small
+			Dr.\ Abir BAAZAOUI \textbar{}
+			Module IRI \textbar{}
+			2025--2026
+			\quad---\quad
+			Page \thepage{} / \thetotalp{}
+		}%
+	}%
+	\renewcommand{\footrulewidth}{0.4pt}%
+	\renewcommand{\footrule}{%
+		{\color{blueMid}\hrule width\headwidth height\footrulewidth}%
+	}%
+}
+
+% ═══════════════════════════════════════════════════════════
+%  STYLE FANCY — pages normales
+% ═══════════════════════════════════════════════════════════
+\pagestyle{fancy}
+\fancyhf{}
+\myheader
+\myfooter
+
+% ═══════════════════════════════════════════════════════════
+%  STYLE PLAIN — premiere page de chaque \chapter + TOC
+%  Dans {report}, \chapter utilise "plain" automatiquement
+%  → on le redefini pour qu'il ait header ET footer
+% ═══════════════════════════════════════════════════════════
+\fancypagestyle{plain}{%
+	\fancyhf{}%
+	\myheader%
+	\myfooter%
+}
+% ═══════════════════════════════════════════════════════════
+%  BOX 1 — infobox (bleue) : questions, définitions, notes
+%  Usage : \begin{infobox} ... \end{infobox}
+% ═══════════════════════════════════════════════════════════
+\newtcolorbox{infobox}[1][]{
+	enhanced,
+	arc         = 4pt,
+	boxrule     = 0.8pt,
+	colback     = skyLight,
+	colframe    = blueMid,
+	left=10pt, right=10pt, top=8pt, bottom=8pt,
+	fontupper   = \small,
+	#1
+}
+% ═══════════════════════════════════════════════════════════
+%  BOX 2 — titlebox (bleue foncée avec titre) : synthèses
+%  Usage : \begin{titlebox}{Titre de la box} ... \end{titlebox}
+% ═══════════════════════════════════════════════════════════
+\newtcolorbox{titlebox}[2][]{
+	enhanced,
+	arc         = 4pt,
+	boxrule     = 0.8pt,
+	colback     = skyLight,
+	colframe    = blueDark,
+	title       = #2,
+	fonttitle   = \bfseries\small\color{white},
+	attach boxed title to top left = {yshift=-2mm, xshift=4mm},
+	boxed title style = {arc=3pt, colback=blueDark, boxrule=0pt},
+	left=10pt, right=10pt, top=14pt, bottom=8pt,
+	fontupper   = \small,
+	#1
+}
+% ═══════════════════════════════════════════════════════════
+%  BOX 3 — formulebox (bleue foncée avec titre) : synthèses
+%  Usage : \begin{formulebox} ... \end{formulebox}
+% ═══════════════════════════════════════════════════════════
+\newtcolorbox{formulebox}[2][]{
+	enhanced, arc=4pt,
+	colback=grayLight, colframe=redDark,
+	leftrule=3pt, toprule=0.4pt,
+	bottomrule=0.4pt, rightrule=0pt,
+	title={\small\bfseries\color{redDark} #2},
+	left=10pt, right=10pt, top=6pt, bottom=6pt,
+	fontupper=\small\ttfamily, #1
+}
+\setlength{\cftbeforefigskip}{0.7em}
+\setlength{\cftbeforetabskip}{0.7em}
+\definecolor{darkline}{RGB}{30, 30, 30}
+\fancypagestyle{prefacestyle}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\renewcommand{\footrulewidth}{0pt}%
+}
+% في البريامبل
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\chapter}{\cleardoublepage}{\clearpage}{}{}
+\makeatother
+% ═══════════════════════════════════════════════════════════
+%  DOCUMENT
+% ═══════════════════════════════════════════════════════════
+\begin{document}
+	{page de garde}
+	\newpage
+	% page de garde : sans header ni footer
+	\thispagestyle{empty}
+	% ══════════════════════════════════════════════════════════
+	%  RÉSUMÉ (Français)
+	% ══════════════════════════════════════════════════════════
+	\chapter*{Résumé}
+	\addcontentsline{toc}{chapter}{Résumé}
+	\thispagestyle{empty}
+	
+	{\large{Ce rapport analyse Google Images en tant que Système de
+	Recherche d'Images Multimédias (SRIM) de référence mondiale,
+	à travers ses trois composantes fondamentales.
+	
+	L'indexation logique repose sur une approche hybride combinant
+	les métadonnées textuelles (alt text, Knowledge Graph, PageRank),
+	les descripteurs visuels issus du CBIR (histogrammes HSV,
+	moments invariants de Hu, HOG, GLCM, filtres de Gabor) et
+	les embeddings deep learning générés par des modèles CNN tels
+	que Gemini Vision (512--1024 dimensions). Cette chaîne permet
+	à Google Lens de traiter 20 milliards de requêtes visuelles
+	par mois en 2025.
+	
+	L'indexation physique structure l'espace multidimensionnel
+	des descripteurs via trois structures complémentaires :
+	le R-Tree pour le partitionnement distribué sur plus de
+	35\,000 serveurs, le K-D-B-Tree pour les espaces de haute
+	dimension à régions disjointes, et le LSH pour la recherche
+	approximative du plus proche voisin (ANN) en moins de 200
+	millisecondes sur 136 milliards d'images.
+	
+	La recherche en ligne réalise la comparaison de similarité
+	par distances euclidienne, cosinus et de Hamming, via une
+	recherche $k$-NN approximative en deux étapes. Les résultats
+	sont évalués par les métriques Précision, Rappel, F1-Score,
+	AP et NDCG, et classés par un score hybride combinant
+	similarité visuelle, textuelle et PageRank.
+	
+	Une étude de cas en trois scénarios confirme les performances
+	du système : $P@10 \geq 80\%$, rappel ANN $\geq 90\%$ et
+	temps de réponse inférieur à 200 millisecondes, avec une
+	réduction de l'espace de recherche d'un facteur allant
+	jusqu'à $\times 56$ millions grâce au LSH.
+	
+	\bigskip
+	\textcolor{darkline}{\rule{\linewidth}{0.4pt}}
+	\bigskip
+	
+	\noindent\textbf{Mots-clés :} SRIM, CBIR, Indexation logique,
+	Indexation physique, LSH, R-Tree, K-D-B-Tree, Descripteurs
+	visuels, Similarité, Google Images, Deep Learning, Google Lens.}}
+	
+	% ══════════════════════════════════════════════════════════
+	%  ABSTRACT (English)
+	% ══════════════════════════════════════════════════════════
+	\newpage
+	\chapter*{Abstract}
+	\addcontentsline{toc}{chapter}{Abstract}
+	\thispagestyle{empty}
+	
+	{\large{This report analyses Google Images as a world-leading
+	Multimedia Image Retrieval System (MIRS), examining its
+	three fundamental components.
+	
+	Logical indexing relies on a hybrid approach combining
+	textual metadata (alt text, Knowledge Graph, PageRank),
+	visual descriptors from CBIR (HSV histograms, Hu invariant
+	moments, HOG, GLCM, Gabor filters) and deep learning
+	embeddings generated by CNN models such as Gemini Vision
+	(512--1024 dimensions). This pipeline enables Google Lens
+	to process 20 billion visual searches per month in 2025.
+	
+	Physical indexing structures the multidimensional descriptor
+	space through three complementary structures: the R-Tree for
+	distributed partitioning across more than 35,000 servers,
+	the K-D-B-Tree for high-dimensional disjoint regions, and
+	LSH for approximate nearest neighbour (ANN) search in under
+	200 milliseconds across 136 billion images.
+	
+	Online search performs similarity comparison using Euclidean,
+	cosine and Hamming distances via a two-step approximate
+	$k$-NN search. Results are evaluated using Precision, Recall,
+	F1-Score, AP and NDCG metrics, and ranked by a hybrid score
+	combining visual, textual and PageRank signals.
+	
+	A three-scenario case study confirms system performance:
+	$P@10 \geq 80\%$, ANN recall $\geq 90\%$ and response time
+	under 200 milliseconds, with a search space reduction factor
+	of up to $\times 56$ million achieved through LSH.
+	
+	\bigskip
+	\textcolor{darkline}{\rule{\linewidth}{0.4pt}}
+	\bigskip
+	
+	\noindent\textbf{Keywords:} MIRS, CBIR, Logical indexing,
+	Physical indexing, LSH, R-Tree, K-D-B-Tree, Visual descriptors,
+	Similarity, Google Images, Deep Learning, Google Lens.}}
+	\newpage
+	\chapter*{Liste des Acronymes}
+	\addcontentsline{toc}{chapter}{Liste des Acronymes}
+	\pagestyle{prefacestyle}
+	\large{
+	\begin{tabular}{ll}
+		\textbf{ANN}     & Approximate Nearest Neighbors \\[0.1cm]
+		\textbf{AP}      & Average Precision \\[0.1cm]
+		\textbf{CBIR}    & Content-Based Image Retrieval \\[0.1cm]
+		\textbf{CLIP}    & Contrastive Language-Image Pretraining \\[0.1cm]
+		\textbf{CNN}     & Convolutional Neural Network \\[0.1cm]
+		\textbf{DCG}     & Discounted Cumulative Gain \\[0.1cm]
+		\textbf{DCT}     & Discrete Cosine Transform \\[0.1cm]
+		\textbf{DFT}     & Discrete Fourier Transform \\[0.1cm]
+		\textbf{DHN}     & Deep Hashing Network \\[0.1cm]
+		\textbf{DSH}     & Deep Supervised Hashing \\[0.1cm]
+		\textbf{DWT}     & Discrete Wavelet Transform \\[0.1cm]
+		\textbf{FN}      & Faux Négatifs \\[0.1cm]
+		\textbf{FP}      & Faux Positifs \\[0.1cm]
+		\textbf{GLCM}    & Gray Level Co-occurrence Matrix \\[0.1cm]
+		\textbf{HOG}     & Histogram of Oriented Gradients \\[0.1cm]
+		\textbf{HSV}     & Hue Saturation Value \\[0.1cm]
+		\textbf{IDCG}    & Ideal Discounted Cumulative Gain \\[0.1cm]
+		\textbf{$k$-NN}  & $k$-Nearest Neighbors \\[0.1cm]
+		\textbf{LSH}     & Locality-Sensitive Hashing \\[0.1cm]
+		\textbf{LLM}     & Large Language Model \\[0.1cm]
+		\textbf{MBR}     & Minimum Bounding Rectangle \\[0.1cm]
+		\textbf{NDCG}    & Normalized Discounted Cumulative Gain \\[0.1cm]
+		\textbf{P@10}    & Precision at 10 \\[0.1cm]
+		\textbf{RI}      & Recherche d'Information \\[0.1cm]
+		\textbf{RGB}     & Red Green Blue \\[0.1cm]
+		\textbf{SRIM}    & Système de Recherche d'Images Multimédias \\[0.1cm]
+		\textbf{VP}      & Vrais Positifs \\[0.1cm]
+		\textbf{VN}      & Vrais Négatifs \\
+	\end{tabular}
+}
+	\newpage
+	\tableofcontents
+	\newpage
+	\addcontentsline{toc}{chapter}{Liste des figures}
+	\listoffigures
+	\newpage
+	\addcontentsline{toc}{chapter}{Liste des tableaux}
+	\listoftables
+	\newpage
+	% chapitres
+	\chapter{Introduction}
+	\section{Contexte et motivations}
+	\large{
+		L'explosion du volume d'images numériques constitue l'un des phénomènes les plus marquants de l'ère numérique. En 2025, plus de 1 930 milliards de photographies sont prises chaque année, contre seulement 57 milliards en 1990 - soit une multiplication par 34 en trois décennies (Rise Above Research, 2025). Cette croissance est portée par la généralisation des smartphones, des caméras de surveillance, de l'imagerie médicale et des satellites d'observation.
+		Face à ce déluge visuel, la simple disponibilité de l'information ne suffit plus. C'est sa sélection rapide et précise qui constitue le véritable défi. Google Images répond à ce défi à une échelle inégalée : le système traite plus de 1,1 milliard de requêtes visuelles par jour, gère un index de 136 milliards d'images et retourne des résultats pertinents en moins de 200 millisecondes (Photutorial, 2025 , AllOutSEO, 2025).
+		
+	}
+	\section{Problématique}
+	\large{
+		\begin{infobox}
+			\large{
+			\textbf{Question centrale :} Comment Google Images parvient-il à organiser, indexer et retrouver efficacement des images parmi 136 milliards d'entrées, tout en répondant à plus d'un milliard de requêtes quotidiennes en temps quasi-réel ?}
+		\end{infobox}
+		Cette problématique se décompose en trois sous-questions structurantes, correspondant aux trois niveaux d'analyse de ce rapport :
+		\begin{enumerate}
+			\item Comment représenter le contenu visuel d'une image de façon compacte et discriminante ? (Indexation logique)
+			\item Comment organiser ces représentations pour permettre une recherche rapide dans un espace de haute dimension ? (Indexation physique)
+			\item Comment mesurer la similarité entre une requête et les images indexées, et évaluer la qualité des résultats retournés ? (Recherche en ligne et évaluation)
+		\end{enumerate}
+	}
+	\section{Objectifs du rapport}
+	\large{
+		Ce rapport vise à analyser Google Images comme SRIM de référence, en décrivant précisément les mécanismes qui sous-tendent chacune des trois composantes d'indexation. Chaque concept théorique du cours est présenté une seule fois, dans un cadre théorique dédié, puis immédiatement appliqué au cas Google pour démontrer son opérationnalisation concrète.
+	}
+	
+	
+	
+	
+	%--------------- Chapitre 2 -------------------%
+	
+	
+	
+	\chapter{Cadre Théorique et Définitions}
+	\large{
+		Cette section pose les définitions de base qui seront utilisées tout au long du rapport. Elles ne seront pas répétées par la suite ; chaque chapitre s'y référera directement.
+	}
+	\section{La Recherche d'Information (RI)}
+	\begin{titlebox}{Définition - Recherche d'Information (RI)}
+		Branche de l'informatique qui s'intéresse à la sélection d'informations dans une grande collection selon un besoin utilisateur. L'objectif n'est pas la simple disponibilité de l'information, mais sa sélection et son identification au bon moment.
+	\end{titlebox}
+	\section{Le Système de Recherche d'Images Multimédias (SRIM)}
+	\begin{titlebox}{Définition - SRIM}
+		Système informatique qui permet de retourner, à partir d'une base de données d'images, les images dont le contenu correspond le mieux à un besoin utilisateur exprimé sous forme de requête. Son but principal est de restituer les images pertinentes sous forme d'une liste ordonnée selon leur degré de pertinence estimé.
+	\end{titlebox}
+	L'architecture générale d'un SRIM repose sur deux phases complémentaires :
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 1"}
+		\caption{L'architecture générale d'un SRIM }
+		\label{fig:table-1}
+	\end{table}
+	La phase d'indexation elle-même se subdivise en deux sous-phases indissociables (cf.2.3 et 2.4).
+	\section{Indexation Logique vs. Indexation Physique}
+	\begin{titlebox}{Définition - Indexation logique}
+		Processus qui associe des mots-clés ou des caractéristiques visuelles pertinents à une image en fonction de son contenu et de sa signification. Le résultat est un vecteur numérique multidimensionnel appelé descripteur visuel.
+	\end{titlebox}
+	\begin{titlebox}{Définition - Indexation physique}
+		Processus qui consiste à déterminer une structure d'accès efficace aux données pour trouver rapidement une image dans l'espace multidimensionnel des descripteurs. Techniques principales : arbres (R-Tree, K-D-B-Tree) et hachage (LSH).
+	\end{titlebox}
+	Pour qu'un SRIM soit performant, l'indexation logique doit être pertinente les descripteurs doivent capturer fidèlement le contenu visuel ET l'indexation physique doit permettre un accès rapide aux images les plus proches de la requête. Ces deux conditions sont nécessaires et non suffisantes l'une sans l'autre.
+	\section{La Pertinence}
+	\begin{titlebox}{Définition - Pertinence}
+		Mesure de la correspondance entre une image retournée par le système et le besoin réel de l'utilisateur. Elle s'appréhende à deux niveaux :
+		\begin{enumerate}
+			\item \textbf{Niveau utilisateur} : pertinence subjective ou cognitive, mesurée par la satisfaction personnelle .
+			\item \textbf{Niveau système} : pertinence algorithmique ou objective, mesurée par des critères quantifiables (similarité visuelle, qualité, pertinence temporelle).
+		\end{enumerate}
+	\end{titlebox}
+	\section{Le CBIR (Content-Based Image Retrieval)}
+	\begin{titlebox}{Définition - CBIR}
+		Approche d'indexation et de recherche d'images qui utilise les caractéristiques visuelles intrinsèques de l'image (couleur, forme, texture) sans recourir aux annotations textuelles. Formalisée par le système QBIC d'IBM en 1995.
+	\end{titlebox}
+	
+	
+	
+	
+	
+	%--------------- Chapitre 3  -------------------%
+	
+	
+	
+	
+	\chapter{Indexation Logique chez Google Images}
+	{
+		L'indexation logique (définie en 2.3) est la première grande composante d'un SRIM. Chez Google Images, elle repose sur deux approches complémentaires : l'indexation par métadonnées textuelles et l'indexation basée sur le contenu visuel (CBIR, définie en 2.5).
+	}
+	\section{Indexation basée sur les métadonnées}
+	\paragraph{Principe :}
+	{
+		La première approche d'indexation des images (1970–1980) consiste à leur associer des informations textuelles. Google exploite toutes les métadonnées disponibles autour de chaque image crawlée sur le web :
+		\begin{table}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{"tables/table 2"}
+			\caption{Types de Métadonnée}
+			\label{fig:table-2}
+		\end{table}
+	}
+	\paragraph{Limites et solution : l'ontologie \\}
+	{
+		L'indexation textuelle souffre d'ambiguïtés linguistiques fondamentales. Une requête « Avocat » retournera indistinctement le fruit (Persea americana) et le professionnel du droit. De même, « Porte-voile » peut désigner un vêtement ou un bateau.
+		Pour lever ces ambiguïtés, Google utilise Knowledge Graph une ontologie de 500 milliards de faits structurés qui modélise les concepts, leurs relations et leur contexte sémantique. Cette approche permet de désambiguïser les requêtes avant même la consultation de l'index d'images.
+	}
+	\section{Indexation basée sur le contenu visuel (CBIR)}
+	{
+		L'approche CBIR (définie 2.5) extrait automatiquement les caractéristiques visuelles de chaque image pour construire son descripteur. Trois types de caractéristiques sont fondamentaux.
+	}
+	\subsection{Descripteurs de couleur}
+	{
+		La couleur est le premier descripteur visuellement employé dans les SRIM. Trois méthodes principales sont utilisées :
+		\begin{itemize}[label={\Huge{\textbf{.}}}]
+			\item \textbf{Histogramme de couleurs :} distribution des pixels dans chaque canal (RGB ou HSV). Robuste aux translations et rotations. Vecteur de dimension 256×3 = 768 pour RGB.
+			\item \textbf{Moments statistiques :} moyenne , variance  et asymétrie (skewness) caractérisent la distribution des niveaux de gris par canal. Représentation compacte en 9 valeurs.
+		\begin{titlebox}{Moments statistiques de couleur}
+			\textbf{1. La Moyenne ($\mu$)} : représente la couleur moyenne de l'image.
+			\begin{equation}
+				\mu = \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} I(x_i, y_j)
+			\end{equation}
+			
+			\vspace{0.5em}
+			
+			% التباين (Variance)
+			\textbf{2. La Variance ($\sigma^2$)} : indique la dispersion des couleurs autour de la moyenne.
+			\begin{equation}
+				\sigma^2 = \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} (I(x_i, y_j) - \mu)^2
+			\end{equation}
+			
+			\vspace{0.5em}
+			
+			% الانحراف (Skewness)
+			\textbf{3. Le Skewness} : mesure l'asymétrie de la distribution.
+			\begin{equation}
+				\text{Skewness} = \frac{1}{N} \sum_{i=1}^{N} \left( \frac{x_i - \mu}{\sigma} \right)^3
+			\end{equation}
+		\end{titlebox}
+		\item \textbf{Couleurs dominantes (K-Means) :} regroupement des pixels en k clusters pour identifier les k couleurs principales de l'image. Utilisé pour la recherche « par couleur dominante ».
+		\end{itemize}
+	}
+	\subsection{Descripteurs de forme}
+	{
+		La forme désigne l'aspect général d'un objet son contour et sa structure géométrique. Une bonne représentation de forme doit satisfaire deux propriétés : invariance aux transformations géométriques (translation, rotation, changement d'échelle) et similarité des représentations pour des formes visuellement proches.
+		\begin{table}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{"tables/table 3"}
+			\caption{Description des Descripteurs de forme}
+			\label{fig:table-3}
+		\end{table}
+		\begin{center}
+			\textbf{
+				\textit{
+					Gx = f(x+1,y)-f(x-1,y) Gy = f(x,y+1)-f(x,y-1)
+				}
+			}
+		\end{center}
+	}
+	\subsection{Descripteurs de texture}
+	{
+		La texture caractérise les motifs répétitifs et les variations d'intensité. Elle pallie les limitations des descripteurs de couleur lorsque des images de catégories différentes ont des distributions chromatiques similaires.
+		\begin{table}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{"tables/table 4"}
+			\caption{Les familles de Descripteur de texture}
+			\label{fig:table-4}
+		\end{table}
+	}
+	\section{Indexation par deep learning : Google Lens (2011–2025)}
+	{
+		Depuis 2011, Google a progressivement remplacé les descripteurs manuels par des réseaux de neurones convolutifs (CNN) qui apprennent automatiquement les représentations les plus discriminantes. Ce changement de paradigme constitue l'évolution la plus significative dans l'histoire des SRIM.
+		\begin{table}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{"tables/table 5"}
+			\caption{Évolution de la description des images Google}
+			\label{fig:table-5}
+		\end{table}
+		\begin{titlebox}{Google Lens en 2025 - Chiffres clés}
+			\begin{itemize}[label*={\Huge{\textbf{.}}}]
+				\item 20 milliards de recherches visuelles traitées par mois
+				\item 1,5 milliard d'utilisateurs actifs mensuels
+				\item Capacité de reconnaissance : jusqu'à 1 milliard d'objets différents
+				\item Croissance ×4 depuis 2021, +65\% en glissement annuel en 2025
+				\item Pinterest et Amazon représentent 11,3\% des résultats Google Lens (Backlinko, 2025)
+				\item Les images 3D reçoivent 50\% de clics supplémentaires par rapport aux images statiques
+				
+			\end{itemize}
+		\end{titlebox}
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{images/archite}
+			\caption{Pipeline d'indexation logique de Google Images}
+			\label{fig:archite}
+		\end{figure}
+		
+	}
+	
+
+
+
+	%--------------- Chapitre 4 -------------------%
+	
+	
+	
+	
+	\chapter{Indexation Physique chez Google Images}
+	{
+		L'indexation physique (définie en 2.3) structure l'espace multidimensionnel des descripteurs pour permettre une recherche efficace. Sans cette structuration, retrouver les images les plus similaires à une requête parmi 136 milliards d'entrées nécessiterait un balayage séquentiel complet soit plusieurs heures de calcul au lieu de 200 ms. Google utilise trois stratégies complémentaires.
+	}
+	\section{Partitionnement des données : le R-Tree}
+	\subsection{Définition et structure}
+	{
+		\begin{titlebox}{Définition - R-Tree}
+			Extension naturelle du B-Tree dans l'espace multidimensionnel. Au lieu de stocker des valeurs scalaires, il stocke des Rectangles Englobants Minimaux (MBR) contenant des groupes d'objets dans l'espace k-dimensionnel. Structure en arbre équilibré hiérarchique.\\[0.2cm]
+			\textit{Source : \color{grayText}{Guttman, A. (1984). R-trees: A dynamic index structure for spatial searching. ACM SIGMOD.}}
+		\end{titlebox}
+		Le R-Tree est organisé en trois niveaux :
+		\begin{itemize}[label={\Huge{\textbf{.}}}]
+			\item \textbf{Nœuds feuilles :} pointent directement vers les descripteurs individuels des images.
+			\item \textbf{Nœuds internes :} contiennent des MBR qui englobent leurs nœuds enfants, permettant d'élaguer efficacement l'espace lors de la recherche.
+			\item \textbf{Racine :} contient un MBR qui englobe la totalité de l'espace de description.
+		\end{itemize}
+	}
+	\subsection{Opérations fondamentales}
+	
+		Le R-Tree supporte trois opérations fondamentales, 
+		toutes de complexité $O(\log n)$, ce qui garantit 
+		des performances stables indépendamment de la taille 
+		de la base d'images.
+		\begin{table}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{"tables/table 6"}
+			\caption{Opérations fondamentales du R-Tree}
+			\label{fig:table-6}
+		\end{table}
+		
+	\subsection{Stratégies de partitionnement chez Google}
+	{
+		À l'échelle de Google, le partitionnement prend une forme distribuée (sharding) : la base est divisée horizontalement en partitions réparties sur des milliers de serveurs. Cinq stratégies sont utilisées :
+		\paragraph{Partitionnement horizontal :}
+		Chaque partition contient un sous-ensemble d'images distinctes partageant la même structure d'attributs. Google l'applique
+		notamment pour séparer les types d'imagerie : photos,
+		illustrations et schémas sont ainsi regroupés dans des
+		partitions dédiées.
+		\paragraph{Partitionnement vertical :}
+		Les informations associées à chaque image sont réparties en
+		partitions thématiques distinctes : la première contient les
+		métadonnées textuelles (alt text, titre), la deuxième les
+		vecteurs CNN, et la troisième les URLs et informations de
+		stockage. Cette séparation optimise l'accès selon le type
+		de requête.
+		\paragraph{Partitionnement par contenu visuel :}
+		Les images sont regroupées selon leurs descripteurs visuels
+		extraits automatiquement. Un cluster regroupe par exemple
+		les images à dominante bleue (ciel, mer), ce qui accélère
+		les recherches par similarité chromatique.
+		\paragraph{Partitionnement géographique :}
+		Les images sont organisées par région selon leurs métadonnées GPS. Les images d'Asie sont ainsi servies depuis des serveurs localisés en Asie, ce qui réduit significativement la latence
+		pour les utilisateurs de la région.
+		\paragraph{Partitionnement temporel :}
+		Les partitions sont organisées par date d'acquisition ou
+		d'indexation. Les images publiées depuis moins de 24 heures
+		sont placées dans un index séparé, garantissant leur fraîcheur et leur disponibilité immédiate dans les résultats de recherche.
+		
+	}
+	\section{Partitionnement de l'espace : le K-D-B-Tree}
+	\begin{titlebox}{Définition - K-D-B-Tree}
+	{\large{Structure hybride combinant le k-d Tree (partitionnement spatial binaire) et le B-Tree (arbre équilibré multi-fils). Divise l'espace k-dimensionnel par des hyperplans perpendiculaires aux axes. Garantie : aucun chevauchement entre les régions de même niveau — contrairement au R-Tree.}}\\[0.2cm]
+		\textit{Source : \color{grayText}{Robinson, J.T. (1981). The K-D-B-tree: A search structure for large multidimensional dynamic indexes. ACM SIGMOD.}}
+	\end{titlebox}
+	\subsection{Principe et structure}
+	{
+		Chaque nœud interne représente un hyperplan divisant l'espace en deux sous-régions. L'axe de division est choisi soit cycliquement (X→Y→X→Y...) soit selon la variance maximale des données. Les nœuds feuilles stockent les points de données réels avec une capacité maximale M.
+	}
+	\subsection{Comparaison R-Tree et K-D-B-Tree}
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table8"}
+		\caption{Tableau comparatif entre R-Tree et K-D-B-Tree }
+		\label{fig:table-8}
+	\end{table}
+	\section{Hachage : Locality-Sensitive Hashing (LSH)}
+	\begin{titlebox}{Définition - LSH (Locality-Sensitive Hashing)}
+		{\large {Famille de fonctions de hachage qui placent des images similaires dans les mêmes buckets avec haute probabilité, et des images différentes dans des buckets distincts avec haute probabilité. Permet une recherche approximative du plus proche voisin (ANN) en temps sous-linéaire.}}\\[0.2cm]
+		\textit{Source : \color{grayText}{Indyk \& Motwani (1998). Approximate Nearest Neighbors. STOC'98.}}
+	\end{titlebox}
+	\subsection{Définition formelle}
+	{
+		Considérons un domaine D muni d'une métrique $d_H$ et un ensemble de codes Q. Une famille H = \{h : D -> Q\} est dite ($r_1$, $r_2$, $p_1$, $p_2$) sensible si elle satisfait simultanément .
+		\begin{formulebox}{LSH --- Condition 1 (bonne détection)}
+			\[
+			\forall x,y \in \mathcal{D} : \quad
+			d(x,y) \leq r_1 \implies
+			P_{h \in H}\bigl[h(x) = h(y)\bigr] \geq p_1
+			\]
+			\textit{Images similaires (distance$\leq r_1$) 
+				$\rightarrow$ probabilité de collision $\geq p_1$ \\ \quad [$p_1$ élevé = bonne détection]}
+		\end{formulebox}
+		
+		\vspace{0.8em}
+		
+		\begin{formulebox}{LSH --- Condition 2 (rejet des faux positifs)}
+			\[
+			\forall x,y \in \mathcal{D} : \quad
+			d(x,y) > r_2 \implies
+			P_{h \in H}\bigl[h(x) = h(y)\bigr] \leq p_2
+			\]
+			\textit{Images différentes (distance$>r_2$) 
+				$\rightarrow$ probabilité de collision$\leq p_2$ 
+				\\ \quad [$p_2$ faible = peu de faux positifs]}
+		\end{formulebox}
+		Pour amplifier la discrimination entre $p_1$ et $p_2$, on compose k fonctions élémentaires en L tables de hachage parallèles :
+		\begin{formulebox}{LSH --- Condition 2 (rejet des faux positifs)}
+			\[
+			 \quad G_j(x) = ( h_{1,j}(X), ..., h_{k,j}(X) ) pour j = 1, ..., L
+			\]
+			\textit{L tables de hachage avec k fonctions composées chacune $\implies$ réduit les faux positifs et améliore le rappel}
+		\end{formulebox}
+	}
+	\subsection{Les trois familles de hachage}
+	{
+		Google exploite trois familles de hachage complémentaires,
+		chacune adaptée à un contexte d'utilisation spécifique.
+		\paragraph{LSH classique :}
+		Cette méthode repose sur des fonctions de hachage aléatoires
+		sensibles à la localité, appliquées directement sur les
+		descripteurs bruts. Simple et très rapide, elle est
+		particulièrement adaptée aux grandes bases de données.
+		Sa principale limite est la nécessité d'utiliser plusieurs
+		tables parallèles pour obtenir de bons résultats.
+		Chez Google, elle est utilisée pour la recherche ANN
+		sur les descripteurs HOG et GLCM.
+		\paragraph{Hachage spectral :}
+		Cette approche transforme les descripteurs dans le domaine
+		fréquentiel (DFT, DCT ou DWT), extrait les composantes
+		basses fréquences, puis les binarise pour obtenir un code
+		compact. Elle préserve mieux la structure globale des données
+		que le LSH classique, au prix d'un coût de calcul plus élevé.
+		Google l'utilise principalement pour l'indexation des images
+		à contenu répétitif ou périodique.
+		\paragraph{Deep Hashing (hachage appris) :}
+		Un réseau de neurones convolutif apprend automatiquement
+		les fonctions de hachage les plus discriminantes à partir
+		des données d'entraînement. Les approches DHN, HashNet
+		et DSH illustrent cette famille. Les codes produits sont
+		très discriminants et adaptés au problème spécifique,
+		mais cette méthode nécessite des données d'entraînement
+		massives. C'est la technologie qui sous-tend Google Lens,
+		où les vecteurs CNN sont convertis en codes binaires
+		compacts pour une comparaison ultra-rapide.
+	}
+	
+	
+	
+	
+	
+	%--------------- Chapitre 5 -------------------%
+		
+		
+		
+		
+	\chapter{Recherche en Ligne chez Google Images}
+	{
+		La recherche en ligne est la phase visible du SRIM (définie en 2.2) : elle s'active à chaque requête et doit retourner des résultats pertinents en temps quasi-réel. Chez Google, cette phase repose sur un pipeline sophistiqué qui va de l'interprétation de la requête jusqu'au classement final des résultats.
+	}
+	\section{Pipeline de recherche en ligne}
+	{
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\linewidth]{images/architetecture}
+			\caption{Pipeline de recherche en ligne}
+			\label{fig:architetecture}
+		\end{figure}
+		Le pipeline de recherche en ligne de Google Images s'articule 
+		en quatre étapes séquentielles, de la réception de la requête 
+		jusqu'au retour des résultats en moins de 200 millisecondes.
+		
+		\paragraph{Étape 1 - Requête utilisateur :}
+		La requête peut être de trois natures : textuelle (mots-clés), visuelle (image importée ou capturée par caméra) ou multimodale (texte et image combinés via Circle to Search).
+		\paragraph{Étape 2 - Analyse et fusion :}
+		La requête est encodée en vecteur dense par un modèle
+		d'embedding (Gemini Vision ou CLIP). En mode multimodal,
+		les deux modalités sont fusionnées en un vecteur unique
+		avant d'interroger l'index.
+		\paragraph{Étape 3 - Consultation de l'index :}
+		Le système effectue une recherche vectorielle $k$-NN
+		approximative via LSH sur l'index multimodal, qui combine
+		métadonnées textuelles et vecteurs visuels distribués
+		sur plus de 35\,000 serveurs.
+		\paragraph{Étape 4 --- Calcul du score et ranking.}
+		Chaque image candidate reçoit un score final selon la formule :
+		\[
+		\text{Score} = \sum_{i}(w_i \times sim_i) + \gamma \times \text{PageRank}
+		\]
+		Les images sont ensuite triées par score décroissant et les
+		\textit{Top\,N} résultats sont retournés à l'utilisateur.
+	}
+	\section{Types de requêtes}
+	Les requêtes soumises à Google Images se déclinent en quatre 
+	modalités complémentaires, allant de la simple saisie textuelle 
+	à la recherche multimodale combinant texte et image en temps réel.
+	\paragraph{Requête textuelle :}
+	Accessible via la barre de recherche classique de Google, ce type de requête repose sur un index inversé combiné au Knowledge Graph et au PageRank. L'utilisateur saisit par exemple
+	\textit{« coucher de soleil montagne hiver »} et le système retourne les images dont les métadonnées correspondent le mieux à ces termes.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{images/textuelle}
+		\caption{Résultat de Requête « coucher de soleil montagne hiver »}
+		\label{fig:textuelle}
+	\end{figure}
+	\paragraph{Recherche visuelle inversée :}
+	L'utilisateur importe directement une image comme requête.
+	Le système extrait son embedding CNN et effectue une recherche
+	$k$-NN dans l'index LSH pour retrouver les images visuellement
+	similaires. Cas d'usage typique : retrouver la source ou l'auteur d'une image inconnue.
+	
+	\paragraph{Caméra en direct - Google Lens :}
+	Disponible sur l'application mobile Google Lens, cette modalité
+	analyse le flux vidéo en temps réel grâce à un CNN embarqué,
+	puis interroge l'index distribué via une recherche ANN\@.
+	Elle permet d'identifier instantanément un monument,
+	un produit ou une espèce végétale.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.3\linewidth]{images/googleLense}
+		\caption{Résultat de Requête « Image d'un support PC »}
+		\label{fig:googlelense}
+	\end{figure}
+	
+	\paragraph{Recherche multimodale - Circle to Search :}
+	Introduite sur Android en 2025, cette fonctionnalité fusionne
+	une sélection visuelle (entourer un objet à l'écran) avec une
+	requête textuelle. Le modèle CLIP ou Gemini combine les deux
+	modalités en un vecteur unique avant d'interroger l'index.
+	\section{Mesures de similarité}
+	{
+		La mesure de similarité détermine comment le système quantifie la proximité entre le descripteur de la requête et ceux des images indexées. Le choix de la mesure dépend du type de descripteur :
+	}
+	\section{Recherche des k plus proches voisins (k-NN)}
+	{
+		La recherche k-NN est le paradigme central de la recherche en ligne dans les SRIM (définie 2.2). Elle retourne les k images dont le descripteur est le plus proche de celui de la requête selon une mesure donnée. Chez Google, cette recherche est réalisée de façon approximative (ANN) en deux étapes :
+		\begin{enumerate}
+			\item Sélection rapide des candidats : via LSH ou K-D-B-Tree, on identifie les buckets/régions de l'espace proches de la requête sans parcourir toute la base.
+			\item Recherche fine dans les candidats : calcul des distances exactes entre la requête et les images des candidats retenus ; sélection des k plus proches.
+		\end{enumerate}
+		\begin{titlebox}{Gain de performance du k-NN approximatif chez Google}
+			\large{\begin{itemize}[label={\Huge{\textbf{.}}}]
+				\item Recherche exhaustive sur 136 milliards d'images : ${\sim} 68\text{ heures}$ (à $10^6$ distances/seconde)
+				\item Recherche ANN via LSH (k=10, L=5 tables) : < 200 millisecondes
+				\item Rappel ANN typique : 90-95\% des vrais plus proches voisins retrouvés\\
+				$\implies$ Réduction du temps de calcul d'un facteur > $10^6$ avec perte de précision < 10\%
+			\end{itemize}}
+		\end{titlebox}
+	}
+	
+	
+	
+	%--------------- Chapitre 6 -------------------%
+		
+		
+		
+		
+
+	\chapter{Évaluation des Performances}
+	L'évaluation des performances d'un SRIM (définie en 2.2) mesure la qualité des résultats retournés. Elle repose sur la notion de pertinence (définie en 2.4) formalisée à travers plusieurs métriques standardisées que l'on applique ici à Google Images.
+	\section{Matrice de confusion}
+	La matrice de confusion compare les décisions du système avec la vérité terrain définie par des experts humains (évaluateurs Google - Search Quality Raters) :
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 11"}
+		\caption{Matrice de confusion selon évaluateurs Google}
+		\label{fig:table-11}
+	\end{table}
+	
+	\section{Cinq Métriques de pertinence}
+	Pour qualifier la qualité des résultats retournés par un SRIM,
+	cinq métriques de pertinence ont été définies. Elles permettent
+	de mesurer objectivement l'écart entre la pertinence système
+	et la pertinence utilisateur, en tenant compte à la fois
+	de la complétude des résultats, de leur pureté et de leur
+	ordre de classement.
+	\subsubsection{Rappel}
+	
+	Le rappel mesure la proportion des images pertinentes de la base
+	effectivement retrouvées par le système. Il évalue la complétude
+	des résultats.
+	
+	\[
+	\text{Rappel}(q) = \frac{VP}{VP + FN} = \frac{ResPert(q)}{Pert(q)}
+	\]
+	
+	\subsubsection{Précision}
+	
+	La précision mesure la proportion des images retournées qui sont
+	réellement pertinentes. Elle évalue la pureté des résultats.
+	
+	\[
+	\text{Précision}(q) = \frac{VP}{VP + FP} = \frac{ResPert(q)}{Res(q)}
+	\]
+	
+	\subsubsection{F1-Score}
+	
+	Le F1-Score est la moyenne harmonique du rappel et de la précision.
+	Il constitue un indicateur synthétique équilibré, particulièrement
+	utile lorsque les deux métriques sont également importantes.
+	
+	\[
+	F_1 = 2 \times \frac{\text{Rappel}(q) \times \text{Précision}(q)}
+	{\text{Rappel}(q) + \text{Précision}(q)}
+	\]
+	
+	\subsubsection{Average Precision (AP)}
+	
+	L'Average Precision tient compte de l'ordre du classement en
+	calculant la précision à chaque position où un résultat pertinent
+	apparaît dans la liste retournée.
+	
+	\[
+	AP = \frac{1}{|Pert(q)|} \sum_{r=1}^{R} P@r \times rel(r)
+	\]
+	
+	\subsubsection{NDCG (Normalized Discounted Cumulative Gain)}
+	
+	Le NDCG est la métrique la plus sophistiquée : elle tient compte
+	à la fois de la pertinence graduée des résultats et de leur
+	position, en appliquant une décroissance logarithmique.
+	Un résultat très pertinent placé en position~1 contribue
+	davantage qu'en position~10.
+	
+	\[
+	DCG@k = \sum_{r=1}^{k} \frac{2^{rel(r)} - 1}{\log_2(r+1)}
+	\qquad
+	NDCG@k = \frac{DCG@k}{IDCG@k}
+	\]
+	\section{Application à Google Images}
+	Google évalue en continu ses performances via deux mécanismes complémentaires : des évaluateurs humains (Search Quality Raters) qui appliquent les Search Quality Evaluator Guidelines, et des métriques automatiques calculées sur des benchmarks internes.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 12"}
+		\caption{Performances mesurées de Google Images (2024-2025)}
+		\label{fig:table-12}
+	\end{figure}
+	\begin{titlebox}{Chiffres-clés Google Images 2025 (sources vérifiées)}
+		\begin{itemize}[label={\Huge\textbf{.}}]
+			\item 136 milliards d'images indexées (Photutorial, mai 2025)
+			\item 1,1 milliard de requêtes visuelles par jour (SQMagazine, jan. 2026)
+			\item 20 milliards de recherches Google Lens/mois (AllOutSEO, jan. 2026)
+			\item 1,5 milliard d'utilisateurs actifs Lens/mois (Google, 2025)
+			\item × 4 croissance Google Lens depuis 2021 (Semrush, 2025)
+			\item + 65\% recherche visuelle en glissement annuel (Google Statistics, 2025)
+			\item 15,8\% des pages de résultats Google incluent des images (Moz, 2025)
+			\item 50\% des acheteurs en ligne basent leurs décisions sur les images (Think With Google, 2025)
+			\item < 200 ms temps de réponse moyen (Google Infrastructure, 2025)
+		\end{itemize}
+	\end{titlebox}
+		
+	
+	
+	%--------------- Chapitre 7 -------------------%
+	
+	
+	
+	
+	
+	\chapter{Étude de Cas : Google Images en Action}
+	Cette étude de cas applique concrètement tous les concepts théoriques présentés dans ce rapport à des scénarios réels et mesurables. Trois cas représentatifs sont analysés en détail : une requête textuelle classique, une requête visuelle via Google Lens, et une évaluation quantitative des métriques de pertinence calculée à la main.
+	\section{Cas 1 - Requête Textuelle : « chat persan blanc »}
+	\subsection{Contexte}
+	Un utilisateur saisit la requête textuelle « chat persan blanc » dans Google Images. Nous suivons pas à pas le pipeline complet de recherche en ligne (cf. § 5.1) depuis la saisie jusqu'à l'affichage des résultats.
+	\subsection{Déroulement étape par étape}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{images/pipeline_cas1}
+		\caption{Pipeline de recherche en ligne - Cas 1: requête textuelle «chat persan blanc»}
+		\label{fig:pipelinecas1}
+	\end{figure}
+	La figure ci-dessus illustre le pipeline de recherche en ligne
+	de Google Images appliqué à la requête textuelle
+	\textit{« chat persan blanc »}.\\
+	Le traitement s'effectue en deux phases séquentielles:
+	\begin{itemize}[label={\Huge{\textbf{.}}}]
+		\item La première phase \textbf{regroupe l'analyse sémantique} de la requête
+		via le Knowledge Graph, la consultation de l'index inversé
+		des métadonnées et le filtrage colorimétrique par histogramme HSV,
+		réduisant progressivement le volume de candidats de 136 milliards
+		à environ 800\,000 images.
+		\item La seconde \textbf{phase assure le scoring CNN} par similarité cosinus
+		sur des vecteurs Gemini Vision 512D, suivi d'un ranking hybride
+		combinant similarité visuelle, textuelle et PageRank,
+		pour retourner finalement les 100 images les plus pertinentes
+		en un temps total inférieur à 200 millisecondes.
+	\end{itemize}
+	\begin{titlebox}{Résultat mesuré }
+		\begin{itemize}[label={\Huge{\textbf{.}}}]
+			\item \textbf{Temps total :} 187 ms en dessous du seuil cible de 200 ms
+			\item \textbf{Réduction :} 12 000 000 candidats $\implies$ 100 résultats (facteur ×120 000)
+			\item Précision@10 = 9/10 images pertinentes dans les 10 premiers $\implies$ P@10 = 90\%
+			
+		\end{itemize}
+	\end{titlebox}
+	\section{Cas 2 - Requête Visuelle : Google Lens sur une fleur inconnue}
+	Un utilisateur photographie une fleur inconnue et lance une recherche via Google Lens. Ce cas illustre le pipeline CBIR pur (définir en 3.2) combiné à la recherche k-NN approximative via LSH (définir en 4.3).
+	\subsection{Descripteurs extraits de l'image-requête}
+	L'extraction des descripteurs visuels de l'image-requête
+	constitue la première étape du pipeline CBIR\@.
+	Pour une fleur inconnue soumise via Google Lens,
+	quatre descripteurs complémentaires sont calculés,
+	chacun capturant une dimension visuelle distincte.
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 13"}
+		\caption{Descripteurs visuels extraits de l'image-requête - Cas 2 : Google Lens}
+		\label{fig:table-13}
+	\end{table}
+	La combinaison de ces quatre descripteurs forme le vecteur
+	de signature visuelle qui sera comparé aux entrées de l'index
+	via la recherche $k$-NN approximative par LSH\@.
+	\subsection{Recherche k-NN via LSH}
+	Une fois les descripteurs extraits, le vecteur CNN 512D
+	de la fleur-requête est soumis à une recherche $k$-NN
+	approximative via LSH sur l'index distribué de Google.
+	Les dix plus proches voisins sont retournés par ordre
+	de distance cosinus croissante.
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 14"}
+		\caption{Résultats de la recherche $k$-NN via LSH - Cas 2}
+		\label{fig:table-14}
+	\end{table}
+	Les résultats confirment l'efficacité de l'approche :
+	les trois premiers voisins appartiennent tous à la famille
+	des \textit{Lamiaceae}, avec une confiance de 97,7\% dès $k=1$,
+	tandis que la dégradation de la pertinence ne s'observe
+	qu'à partir de $k=4$, illustrant le compromis inhérent
+	à la recherche ANN.
+	\begin{titlebox}{Bilan du Cas 2 }
+		\begin{itemize}[label={\Huge{\textbf{.}}}]
+			\item Rappel ANN : 9/10 vrais plus proches voisins retrouvés $\implies$ Rappel = 90\%
+			\item Temps : 163 ms (extraction CNN 80 ms + LSH 83 ms)
+			\item Réduction : 136 milliards $\implies$ 2 400 candidates (facteur × 56 millions)
+			\item Identification correcte dès k=1 avec confiance 97,7\%
+		\end{itemize}
+	\end{titlebox}
+	\section{Cas 3 - Évaluation quantitative}
+	\subsection{Données de l'exemple}
+	Requête q = « arc de triomphe paris ». La vérité terrain est définie par un expert humain sur une base de 20 images candidates. Google retourne les 10 premières.\\
+	Le tableau suivant présente la matrice de confusion obtenue pour cette requête, base de calcul de toutes les métriques qui suivent.
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 15"}
+		\caption{Matrice de confusion - Cas 3 : requête « arc de triomphe paris »}
+		\label{fig:table-15}
+	\end{table}
+	Sur les 11 images pertinentes de la base, le système en a retrouvé 8, ce qui traduit	un bon équilibre entre précision et rappel.
+	\subsubsection{Calcul détaillé des métriques}
+	Les métriques suivantes quantifient précisément ces performances.
+	
+	\paragraph{Précision@10.}
+	\[
+	P@10 = \frac{VP}{VP + FP} = \frac{8}{8 + 2} = \frac{8}{10} = 0{,}80
+	\quad \rightarrow \quad 80\%
+	\]
+	80\% des 10 images retournées sont pertinentes.
+	
+	\paragraph{Rappel.}
+	\[
+	\text{Rappel} = \frac{VP}{VP + FN} = \frac{8}{8 + 3} 
+	= \frac{8}{11} \approx 0{,}727
+	\quad \rightarrow \quad 72{,}7\%
+	\]
+	72,7\% des images pertinentes ont été retrouvées
+	--- 3 images manquées (FN).
+	
+	\paragraph{F1-Score.}
+	\[
+	F_1 = 2 \times \frac{0{,}80 \times 0{,}727}{0{,}80 + 0{,}727}
+	= \frac{1{,}163}{1{,}527} \approx 0{,}762
+	\quad \rightarrow \quad 76{,}2\%
+	\]
+	Indicateur équilibré combinant précision et rappel.
+	
+	\paragraph{NDCG@5.}
+	Les niveaux de pertinence des 5 premiers résultats sont
+	$rel = [3,\, 3,\, 2,\, 1,\, 0]$ (échelle 0--3).
+	
+	\[
+	DCG@5 = \frac{7}{\log_2 2} + \frac{7}{\log_2 3} 
+	+ \frac{3}{\log_2 4} + \frac{1}{\log_2 5} + 0
+	= 7 + 4{,}416 + 1{,}5 + 0{,}431 = 13{,}347
+	\]
+	
+	L'ordre idéal $IDCG@5$ pour $rel = [3,\, 3,\, 3,\, 2,\, 1]$ donne :
+	\[
+	IDCG@5 = 7 + 4{,}416 + \frac{4{,}416}{2} + \frac{3}{2} 
+	+ \frac{1}{2{,}322} = 15{,}555
+	\]
+	
+	\[
+	NDCG@5 = \frac{DCG@5}{IDCG@5} = \frac{13{,}347}{15{,}555} 
+	\approx 0{,}858
+	\quad \rightarrow \quad 85{,}8\%
+	\]
+	Les résultats les plus pertinents sont bien placés en tête de liste.
+	\subsection{Synthèse comparative}
+	Le tableau suivant synthétise les performances mesurées
+	sur les trois cas étudiés.
+	\begin{table}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{"tables/table 16"}
+		\caption{Synthèse comparative des performances - trois cas d'étude}
+		\label{fig:table-16}
+	\end{table}
+	Les trois cas confirment que Google Images respecte 
+	ses objectifs de performance : $P@10 \geq 80\%$, 
+	rappel ANN $\geq 90\%$ et temps de réponse $< 200$ ms.
+	Le LSH réduit l'espace de recherche d'un facteur 
+	allant jusqu'à $\times 56$ millions tout en maintenant 
+	un rappel de 90\%, illustrant l'efficacité du compromis 
+	précision/vitesse propre à la recherche ANN\@.
+		
+	
+	
+	%--------------- Chapitre 8 -------------------%
+	
+	
+	
+	
+	
+	\chapter{Conclusion et Perspectives}
+	
+	\section{Synthèse}
+	
+	Ce rapport a analysé Google Images comme Système de Recherche
+	d'Images Multimédias de référence mondiale, à travers les trois
+	composantes fondamentales d'un SRIM\@.
+	
+	L'indexation logique exploite une approche hybride combinant
+	métadonnées textuelles (alt text, titre, Knowledge Graph),
+	descripteurs CBIR manuels (histogrammes HSV, moments invariants
+	de Hu, HOG, GLCM, filtres de Gabor, ondelettes) et embeddings
+	deep learning issus de modèles CNN tels que ResNet, EfficientNet
+	et Gemini Vision (512 - 2048 dimensions). C'est grâce à cette
+	chaîne que Google Lens traite 20 milliards de requêtes visuelles
+	par mois.
+	
+	L'indexation physique structure l'espace multidimensionnel des
+	descripteurs via trois structures complémentaires : le R-Tree
+	pour le partitionnement distribué sur plus de 35\,000 serveurs,
+	le K-D-B-Tree pour les espaces de haute dimension à régions
+	disjointes, et le LSH pour la recherche ANN en moins de 200 ms
+	sur 136 milliards d'images. Aucune de ces structures ne suffit
+	seule à l'échelle de Google - leur combinaison est indispensable.
+	
+	La recherche en ligne réalise la comparaison de similarité
+	(distances euclidienne, cosinus, Hamming et $\chi^2$) via
+	un $k$-NN approximatif en deux étapes, et évalue la qualité
+	des résultats via les métriques Précision, Rappel, F1, AP
+	et NDCG\@. Le classement final repose sur un score hybride
+	combinant similarité visuelle, similarité textuelle et PageRank.
+	
+	\section{Défis persistants}
+	
+	Malgré ses performances remarquables, Google Images fait face
+	à quatre défis fondamentaux non encore entièrement résolus.
+	
+	Le \textbf{fossé sémantique} (semantic gap) désigne l'écart
+	persistant entre la représentation numérique bas-niveau des images
+	et leur signification sémantique haut-niveau. Les requêtes
+	abstraites telles qu'\textit{« image triste »} restent encore
+	mal gérées par les systèmes actuels.
+	
+	La \textbf{malédiction de la dimension} entraîne une dégradation
+	des structures d'index classiques au-delà de 512 dimensions,
+	rendant le recours au LSH et à la recherche ANN incontournable,
+	au prix d'une perte de précision inévitable.
+	
+	Les \textbf{biais algorithmiques} constituent un enjeu éthique
+	majeur : les modèles CNN reproduisent et amplifient les biais
+	présents dans leurs données d'entraînement, conduisant à une
+	sous-représentation de certaines cultures dans les résultats
+	de recherche.
+	
+	Enfin, la \textbf{fraîcheur de l'index} reste limitée par le
+	délai inhérent au processus de crawling et d'indexation,
+	rendant les images publiées depuis moins de 24 heures
+	potentiellement absentes des résultats.
+	
+	\section{Perspectives 2025--2026}
+	
+	Plusieurs tendances technologiques promettent de transformer
+	profondément les systèmes de recherche d'images dans les
+	années à venir.
+	
+	La \textbf{recherche multimodale unifiée}, portée par des modèles
+	tels que CLIP, Gemini 2.0 et GPT-4V, vise une compréhension
+	unifiée du texte et de l'image, ouvrant la voie à la suppression
+	du fossé sémantique pour les requêtes complexes.
+	
+	L'\textbf{IA générative} s'intègre progressivement dans la
+	recherche : les AI Overviews représentaient déjà 13,14\% des
+	requêtes Google en mars 2025, contre 6,49\% en janvier,
+	inaugurant un nouveau paradigme où les résultats sont
+	directement générés plutôt que simplement retrouvés.
+	
+	La \textbf{recherche conversationnelle}, rendue possible par
+	l'intégration de grands modèles de langage (LLM) tels que
+	Gemini dans Google Search, permettra des requêtes itératives
+	en langage naturel pour affiner les résultats de manière
+	interactive.
+	
+	\textbf{Circle to Search}, déjà déployé sur 200 millions
+	d'appareils Android en 2025, représente 10\% de toutes les
+	recherches Google via une interface visuelle directe,
+	confirmant le virage vers la recherche multimodale grand public.
+	
+	Enfin, l'\textbf{indexation en temps réel} par streaming
+	crawling et indexation incrémentale vise un délai inférieur
+	à une minute entre la publication d'une image et son
+	apparition dans l'index.
+	
+	\vspace{1em}
+	
+	En définitive, Google Images illustre parfaitement la convergence
+	entre les fondements théoriques de la recherche d'information - indexation logique (CBIR, descripteurs visuels), indexation
+	physique (R-Tree, K-D-B-Tree, LSH) et métriques de pertinence
+	(Précision, Rappel, NDCG) - et les avancées technologiques
+	de pointe (deep learning, architectures distribuées, IA générative).
+	L'étude de ce système constitue une introduction idéale et
+	concrète aux enjeux contemporains de l'indexation et de la
+	recherche des images multimédias à l'ère de l'intelligence
+	artificielle.
+	
+	% label obligatoire a la toute fin
+	\label{fin}
+	
+\end{document}

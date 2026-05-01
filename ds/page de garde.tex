@@ -1,0 +1,127 @@
+\documentclass[a4paper,12pt]{article}
+
+% ── Packages ────────────────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{float}
+
+% ── Page geometry ────────────────────────────────────────────────────────────
+\geometry{
+	a4paper,
+	top=2cm,
+	bottom=2cm,
+	left=2.5cm,
+	right=2.5cm
+}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{navyblue}{RGB}{0, 51, 102}
+\definecolor{darkline}{RGB}{30, 30, 30}
+\definecolor{blue}{RGB}{0, 150, 255}
+% ── No page number on cover ───────────────────────────────────────────────────
+\pagestyle{empty}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	%  HEADER  –  logos + institution info
+	% ══════════════════════════════════════════════════════════════════════════════
+	
+	\begin{minipage}[c]{0.20\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{"C:/Users/asmam/Pictures/Camera Roll/universite_kairouan"}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[c]{0.55\textwidth}
+		\centering
+		{\small\textbf{République Tunisienne}}\\[2pt]
+		{\small Ministère de l'Enseignement Supérieur et}\\
+		{\small de la Recherche Scientifique}\\[4pt]
+		{\small\textbf{Université de Kairouan}}\\[2pt]
+		{\small Institut Supérieur d'Informatique et de Gestion}\\
+		{\small de Kairouan}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[c]{0.20\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{"C:/Users/asmam/Pictures/Camera Roll/isigk"}
+	\end{minipage}
+	
+	\vspace{1.5cm}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	%  TITLE BLOCK 1  –  DS Module
+	% ══════════════════════════════════════════════════════════════════════════════
+	\begin{center}
+		{\LARGE\bfseries\color{navyblue} Devoir de Synthèse}\\[0.4cm]
+		{\normalsize Dans le cadre du module}\\[0.5cm]
+		{\Large\bfseries\color{navyblue} Indexation et Recherche des Images}\\[0.4cm]
+		{\large\bfseries Parcours : Master Recherche en Système d'Information Intelligent}
+	\end{center}
+	
+	\vspace{0.6cm}
+	
+	% ── Horizontal rules (double line effect) ─────────────────────────────────────
+	\textcolor{darkline}{\rule{\linewidth}{2pt}}\\[-6pt]
+	\textcolor{darkline}{\rule{\linewidth}{0.4pt}}
+	
+	\vspace{0.8cm}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	%  TITLE BLOCK 2  –  Project title
+	% ══════════════════════════════════════════════════════════════════════════════
+	\begin{center}
+		{\LARGE\bfseries\color{navyblue}
+			Google Images comme Système de Recherche d'Images Multimédias (SRIM) :\\[15pt]
+		}
+		{\small\bfseries\color{darkline}
+			Analyse des mécanismes d'indexation logique, physique et de recherche en ligne
+		}
+	\end{center}
+	
+	\vspace{0.8cm}
+	
+	% ── Horizontal rules ──────────────────────────────────────────────────────────
+	\textcolor{darkline}{\rule{\linewidth}{0.4pt}}\\[-6pt]
+	\textcolor{darkline}{\rule{\linewidth}{2pt}}
+	
+	\vspace{1.4cm}
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	%  AUTHOR & SUPERVISOR
+	% ══════════════════════════════════════════════════════════════════════════════
+	\begin{center}
+		{\normalsize Elaboré par :}\\[0.5cm]
+		{\Large\bfseries Maaoui Asma}\\[5pt]
+		{\Large\bfseries }
+	\end{center}
+	\vspace{1.4cm}
+	\begin{center}
+		{\normalsize Superviseur :}\\[0.5cm]
+		{\Large\bfseries Dr. Abir BAAZAOUI}\\[4pt]
+		{\Large\bfseries }
+	\end{center}
+	
+	\vfill
+	
+	% ══════════════════════════════════════════════════════════════════════════════
+	%  FOOTER  –  Academic year
+	% ══════════════════════════════════════════════════════════════════════════════
+	\vspace{1.4cm}
+	\begin{center}
+		{\normalsize Année Universitaire 2025-2026}
+	\end{center}
+	
+\end{document}
